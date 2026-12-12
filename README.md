@@ -20,6 +20,19 @@
 
 이 HTML은 인터넷 연결이나 사이트 빌드 없이 단독으로 실행됩니다. 아래의 기존 영상과 같은 렌더링 환경에서 `python3 -B scripts/render-architecture.py`를 실행하면 같은 화면과 사운드트랙을 담은 강의용 `dist/architecture-pilot.mp4`가 생성됩니다. 파일럿은 Pages 배포 대상에서 제외했습니다.
 
+### 2.5D와 3D 비교
+
+완성된 `dist/architecture-compare.html`을 브라우저에서 열면 A(2.5D)와 B(Blender 3D)를 같은 시점에서 비교할 수 있습니다. 상단에서 하나를 선택하면 해당 화면만 크게 보이고, 하단에서 장면을 선택하면 재생 위치가 바뀝니다. 모바일에서는 3D 화면으로 시작합니다. 같은 폴더의 `architecture-compare.mp4`를 읽어 오프라인에서 재생합니다. 다른 기기로 옮길 때는 `dist/architecture-compare.zip`을 복사하고 압축을 푼 뒤 HTML을 여세요.
+
+재생본을 다시 만들려면 먼저 위의 파일럿 MP4를 준비합니다. 이 Mac에서는 Blender 5.2의 EEVEE와 FFmpeg, Python 3의 Pillow·NumPy·OpenCV 및 사용자 글꼴 폴더에 설치된 Pretendard Bold와 Medium TTF를 사용했습니다.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python scripts/architecture-studio.py --
+python3 -B scripts/compose-studio.py
+```
+
+[Blender 장면](scripts/architecture-studio.py)은 `output/studio`에 1번부터 540번까지의 프레임을 저장합니다. 중단된 구간은 첫 명령의 마지막 `--` 뒤에 `--first 1 --last 111`처럼 양 끝 번호를 지정해 다시 만들 수 있습니다. [합성 스크립트](scripts/compose-studio.py)는 파일럿에서 자막과 오디오를 가져와 `dist/architecture-studio.mp4`(1920×1080), `dist/architecture-compare.mp4`(3840×1080)와 [비교 플레이어 원본](motion/compare-studio.html)을 이용한 HTML 및 ZIP을 생성합니다. 렌더링 결과는 로컬에만 저장됩니다.
+
 ## 빌드와 검증
 
 Node.js 20 이상과 npm을 사용합니다. 먼저 저장소 루트에서 의존성을 설치합니다.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개인 지식 베이스의 구조 · 2.5D와 3D 비교</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e20;color:#f5f6ff;font:16px Pretendard,"Apple SD Gothic Neo",sans-serif}
+main{width:min(96%,1760px);margin:2% auto}
+header,nav,.controls,.scenes,.legend{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(21px,2vw,32px);letter-spacing:-.035em;margin:5px 0}
+button{font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:#1e2946;color:#d8e2ff;border:0;border-radius:8px;padding:10px 16px}
+button:hover{background:#313e67}
+button:focus-visible,input:focus-visible{outline:3px solid #8af8dd;outline-offset:2px}
+[aria-pressed=true],#play{background:#81f2dd;color:#062a31}
+#screen{overflow:hidden;position:relative;width:100%;background:#111934}
+video{display:block;width:100%;aspect-ratio:32/9}
+[data-mode=a] video,[data-mode=b] video{width:200%}
+[data-mode=b] video{transform:translateX(-50%)}
+.legend{gap:0;text-align:center;padding:8px 0;color:#b3c5ef}
+.legend span{flex:1}
+[data-mode=a] .right,[data-mode=b] .left{display:none}
+.controls{margin-top:16px}
+#seek{flex:1;min-width:32px;accent-color:#81f2dd}
+output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scenes{margin-top:18px;flex-wrap:wrap}
+.scenes button{background:none;border-bottom:1px solid #546587;border-radius:0;padding:6px}
+.scenes button:hover{color:#81f2dd}
+@media(max-width:720px){
+  button,.legend,output,.scenes button{font-size:13px}
+  button{padding:9px}
+  .controls,nav,.scenes{gap:6px}
+}
+</style>
+</head>
+<body>
+<main data-mode="both">
+<header>
+<h1>개인 지식 베이스의 구조</h1>
+<nav aria-label="화면 선택">
+<button data-view="a" aria-pressed="false">2.5D</button>
+<button data-view="both" aria-pressed="true">나란히 보기</button>
+<button data-view="b" aria-pressed="false">3D</button>
+</nav>
+</header>
+<div class="legend"><span class="left">A · 아이소메트릭</span><span class="right">B · Blender 3D</span></div>
+<div id="screen"><video src="architecture-compare.mp4" playsinline preload="auto" aria-label="AI 도구의 대화를 로컬에 저장하는 두 영상"></video></div>
+<div class="controls">
+<button id="play">재생</button>
+<input type="range" id="seek" min="0" max="18" step="0.01" value="0" aria-label="영상 시점">
+<output>0.0 / 18초</output>
+<button id="mute">음소거</button>
+</div>
+<div class="scenes">
+<button data-time="0">처음</button>
+<button data-time="4.6">원본 조회</button>
+<button data-time="8.5">대화 수집</button>
+<button data-time="12.9">로컬 저장</button>
+<button data-time="16.8">전체 구조</button>
+</div>
+<p role="status"></p>
+</main>
+<script>
+const main = document.querySelector('main');
+const video = document.querySelector('video');
+const play = document.querySelector('#play');
+const mute = document.querySelector('#mute');
+const seek = document.querySelector('#seek');
+const statusText = document.querySelector('[role=status]');
+const views = document.querySelectorAll('[data-view]');
+function select(mode){
+  main.dataset.mode=mode;
+  views.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
+}
+views.forEach(b=>b.onclick=()=>select(b.dataset.view));
+if(location.hash==='#3d'||innerWidth<700)select('b');
+function update(){
+  seek.value=video.currentTime;
+  document.querySelector('output').textContent=video.currentTime.toFixed(1)+' / 18초';
+  play.textContent=video.ended?'다시 재생':video.paused?'재생':'정지';
+}
+function failed(){
+  statusText.textContent='영상을 열 수 없습니다. H.264를 지원하는 브라우저에서 완성된 비교용 HTML을 열어 주세요.';
+}
+video.onerror=failed;
+for(const event of ['play','pause','ended','timeupdate','seeked'])video.addEventListener(event,update);
+function toggle(){
+  if(video.paused)video.play().catch(err=>{if(err.name!=='AbortError')failed()});
+  else video.pause();
+}
+play.onclick=toggle;
+video.onclick=toggle;
+seek.oninput=()=>{video.currentTime=Number(seek.value)};
+mute.onclick=()=>{
+  video.muted=!video.muted;
+  mute.textContent=video.muted?'소리 켜기':'음소거';
+};
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{
+  video.currentTime=Number(b.dataset.time);
+});
+</script>
+</body>
+</html>
