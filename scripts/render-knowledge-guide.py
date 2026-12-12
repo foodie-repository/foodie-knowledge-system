@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / 'motion/knowledge-guide.html'
 DEST = ROOT / 'dist/knowledge-guide.mp4'
+MASTER = HTML.with_suffix('.m4a')
 FPS = 30
 
 # Encode the current canvas directly in Edge. No per-frame PNG files.
@@ -39,7 +40,7 @@ INIT = """async () => {
         reader.onerror=reject;
         reader.readAsDataURL(blob);
     });
-    return [seconds,chapters.map(c=>c[0]),await readBlob(audioBlob)];
+    return [seconds,chapters.map(c=>c[0]),starts];
 }"""
 
 CHUNK = """async ([start,end]) => {
@@ -57,18 +58,46 @@ CHUNK = """async ([start,end]) => {
 }"""
 
 
+def mix(page, folder, seconds):
+    score = folder / 'score.wav'
+    score.write_bytes(base64.b64decode(page.evaluate('readBlob(score())')))
+    speech = ROOT / 'output/guide/speech.wav'
+    result = folder / MASTER.name
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', str(speech), '-i', str(score),
+                    '-filter_complex', '[0:a]highpass=f=70,loudnorm=I=-17:TP=-2.5:LRA=8,aresample=48000[v];'
+                    '[1:a]volume=0.23,aresample=48000[m];[v][m]amix=inputs=2:duration=first:normalize=0,'
+                    'alimiter=limit=0.88:level=false:latency=true',
+                    '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(result)], check=True)
+    check_audio(result, seconds)
+    result.replace(MASTER)
+
+
+def check_audio(path, seconds):
+    length = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                      '-of', 'csv=p=0', str(path)])
+    if abs(float(length)-seconds) > 1/FPS:
+        raise ValueError('Narration duration mismatch')
+
+
 def render(page, folder):
     errors = []
     page.on('pageerror', lambda err: errors.append(str(err)))
-    page.goto(HTML.as_uri())
-    seconds, titles, audio = page.evaluate(INIT)
+    page.goto(HTML.as_uri() + "#export")
+    seconds, titles, starts = page.evaluate(INIT)
+    if '--mix' in sys.argv:
+        mix(page, folder, seconds)
+    check_audio(MASTER, seconds)
+    inline = 'data:audio/mp4;base64,' + base64.b64encode(MASTER.read_bytes()).decode()
+    web = DEST.with_suffix('.html')
+    web.write_text(HTML.read_text().replace("'knowledge-guide.m4a'", repr(inline)))
+    if '--web-only' in sys.argv:
+        page.evaluate('encoder.close()')
+        return
     frames = FPS * seconds
-    wav = folder / 'guide.wav'
-    wav.write_bytes(base64.b64decode(audio))
     chapters = folder / 'chapters.txt'
     meta = [';FFMETADATA1', 'title=개인 지식 베이스는 어떻게 작동할까?']
     for i, name in enumerate(titles):
-        meta.extend(['[CHAPTER]', 'TIMEBASE=1/1', f'START={i*18}', f'END={(i+1)*18}', f'title={name}'])
+        meta.extend(['[CHAPTER]', 'TIMEBASE=1/1', f'START={starts[i]}', f'END={starts[i+1]}', f'title={name}'])
     chapters.write_text('\n'.join(meta)+'\n')
     track = folder / 'guide.h264'
     with track.open('wb') as stream:
@@ -82,9 +111,9 @@ def render(page, folder):
                 print(f'{last}/{frames}', flush=True)
     page.evaluate('encoder.close()')
     result = folder / DEST.name
-    subprocess.run(['ffmpeg', '-v', 'error', '-r', str(FPS), '-i', str(track), '-i', str(wav),
+    subprocess.run(['ffmpeg', '-v', 'error', '-r', str(FPS), '-i', str(track), '-i', str(MASTER),
                     '-i', str(chapters), '-map', '0:v', '-map', '1:a', '-map_chapters', '2',
-                    '-map_metadata', '2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+                    '-map_metadata', '2', '-c', 'copy',
                     '-movflags', '+faststart', str(result)], check=True)
     probe = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams',
                                                '-show_chapters','-of','json',str(result)]))
@@ -94,7 +123,8 @@ def render(page, folder):
         raise ValueError('Unexpected video format')
     if any(abs(float(s['duration'])-seconds)>1/FPS for s in (video,sound)):
         raise ValueError('Duration mismatch')
-    if [ch['tags']['title'] for ch in probe['chapters']] != titles:
+    if ([ch['tags']['title'] for ch in probe['chapters']] != titles or
+            [float(ch['start_time']) for ch in probe['chapters']] != starts[:-1]):
         raise ValueError('Chapter mismatch')
     subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(result),'-f','null','-'],check=True)
     result.replace(DEST)

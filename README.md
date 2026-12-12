@@ -14,11 +14,20 @@
 
 ## 2.5D 모션그래픽 본편
 
-[개인 지식 베이스는 어떻게 작동할까?](motion/knowledge-guide.html)를 내려받아 브라우저에서 열면 3분 36초 분량의 본편을 오프라인으로 재생할 수 있습니다. 한국어 자막과 배경음악이 들어 있고 음성 해설은 없습니다. 12개 장에서 수집과 분류, 변경 이력과 검색, 자동 점검과 승인, 현재 기준과 과거 맥락을 찾는 순서를 설명합니다. 화면의 작업 경로와 해시, ID는 설명을 위한 가상 값입니다.
+[웹 재생본](motion/knowledge-guide.html)과 [한국어 음성 및 배경음악](motion/knowledge-guide.m4a)을 같은 폴더에 내려받고 HTML을 열면 4분 51초 분량의 본편을 오프라인으로 볼 수 있습니다. 음성 파일을 열 수 없으면 안내 문구와 함께 자막과 배경음악으로 재생합니다. 한 파일로 옮기려면 아래에서 만드는 `dist/knowledge-guide.html`을 사용하세요.
+
+12개 장에서 대화를 저장하고 분류하는 과정, 과거 기록을 찾는 방법, 규칙을 바꾸기 전에 거치는 검토와 승인을 설명합니다. 6장(1분 48초)에서는 ‘지식베이스’에서 두 글자씩 추출한 뒤 ‘베이스’로 기록을 찾습니다. 11장(4분 3초)에서는 지난달의 마감 예외가 이번 달에도 적용되는지 확인합니다. 화면 속 대화와 작업 경로, 해시, ID는 가상의 예시입니다.
 
 장 제목이나 전체 해설의 문장을 누르면 원하는 구간으로 이동합니다. 일시 정지 상태에서 장면 시작점을 선택하면 완성된 그림을 미리 보여 주고 재생 시 해당 장면의 처음부터 시작합니다. 장마다 ‘더 알아보기’에서 예외와 적용 범위를 확인할 수 있습니다. 좁은 화면에서는 영상 아래에도 자막을 표시합니다.
 
-강의용 MP4는 Playwright와 FFmpeg·ffprobe를 준비하고 저장소 루트에서 `python3 -B scripts/render-knowledge-guide.py`로 생성합니다. [렌더링 스크립트](scripts/render-knowledge-guide.py)는 H.264 하드웨어 또는 소프트웨어 인코딩을 지원하는 WebCodecs 환경이 필요합니다. macOS에서는 기존 보호 실행 파일을 사용합니다. 결과물 `dist/knowledge-guide.mp4`에는 12개 장의 시작 위치와 제목을 넣었습니다. 웹 원본과 영상은 기존 Pages 빌드에 포함되지 않습니다.
+Playwright와 FFmpeg·ffprobe를 준비하고 저장소 루트에서 `python3 -B scripts/render-knowledge-guide.py`를 실행하면 단일 HTML과 강의용 `dist/knowledge-guide.mp4`를 생성합니다. [렌더링 스크립트](scripts/render-knowledge-guide.py)는 WebCodecs의 H.264 인코딩을 사용합니다. macOS에서는 기존 보호 실행 파일을 사용합니다. MP4에는 12개 장의 시작 위치와 제목이 들어 있습니다. 본편은 기존 Pages 빌드에 포함되지 않습니다.
+
+대본을 바꿀 때만 HTML의 `chapters`를 편집하고 아래 순서로 다시 만드세요. [음성 합성 스크립트](scripts/voice-guide.py)가 Supertonic 3의 F5 음성을 로컬에서 합성하고 해설 길이에 맞춰 HTML의 `durations`를 갱신합니다. 두 번째 명령은 음악을 섞어 음성 파일과 두 재생본을 만듭니다. 장별 해설 구간 수를 바꾸면 해당 장면의 애니메이션도 함께 조정해야 합니다.
+
+```sh
+uv run --no-project --python 3.11 --with supertonic==1.3.1 python -B scripts/voice-guide.py
+python3 -B scripts/render-knowledge-guide.py --mix
+```
 
 제작 과정에서 사용한 [디자인 시안 비교 파일](design/architecture/index.html)도 빌드 없이 브라우저에서 열 수 있습니다. A·B·C를 선택하거나 ‘모두 보기’로 세 정지 화면을 비교하세요.
 
