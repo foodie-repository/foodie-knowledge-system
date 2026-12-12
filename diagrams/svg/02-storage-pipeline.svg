@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1163 236" width="1163" height="236" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, &quot;SFMono-Regular&quot;, Menlo, Consolas, monospace);font:22px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,&quot;Pretendard&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart" aria-labelledby="d-02-storage-pipeline-title" aria-describedby="d-02-storage-pipeline-desc">
+<style>
+svg.pele {
+  color-scheme: light dark;
+  --pele-bg: light-dark(#ffffff, #0f172a);
+  --pele-fg: light-dark(#0f172a, #e2e8f0);
+  --pele-muted: light-dark(#475569, #94a3b8);
+  --pele-line: light-dark(#334155, #94a3b8);
+  --pele-surface: light-dark(#f8fafc, #1e293b);
+  --pele-surface-alt: light-dark(#f1f5f9, #162032);
+  --pele-border: light-dark(#94a3b8, #475569);
+  --pele-accent: light-dark(#2563eb, #60a5fa);
+  background: var(--pele-bg);
+  --pele-radius: 8px;
+  border-radius: 8px;
+}
+.pele-node > :is(rect, path, polygon, ellipse) {
+  stroke-width: 1.5;
+}
+.pele-node[data-id="H"] > rect,
+.pele-node[data-id="HM"] > polygon,
+.pele-node[data-id="D"] > path,
+.pele-node[data-id="PID"] > rect {
+  fill: light-dark(#e7f0ff, #172d55);
+  stroke: var(--pele-accent);
+  stroke-width: 2;
+}
+.pele-edge path:not(.pele-marker) {
+  stroke-width: 1.6;
+}
+</style><title id="d-02-storage-pipeline-title">도구별 대화를 저장하고 다시 찾는 과정</title><desc id="d-02-storage-pipeline-desc">DB와 파일에서 로그를 읽어 공통 형식으로 바꾼다. SQLite는 변경 이력을 보존하고 FTS5는 최신 내용을 검색한다.</desc><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_S1_A_0"><path d="M168.12,57C185.62,57 185.62,110 203.12,110L209.12,110"/><path class="pele-marker" d="M216.12,110L208.12,113.36L208.12,106.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_S2_A_0"><path d="M168.12,179C185.62,179 185.62,126 203.12,126L209.12,126"/><path class="pele-marker" d="M216.12,126L208.12,129.36L208.12,122.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_A_N_0"><path d="M318.12,118L359.12,118"/><path class="pele-marker" d="M366.12,118L358.12,121.36L358.12,114.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_N_D_0"><path d="M543.22,118L584.22,118"/><path class="pele-marker" d="M591.22,118L583.22,121.36L583.22,114.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_D_F_0"><path d="M721.34,110C738.84,110 738.84,83.5 756.34,83.5L762.34,83.5"/><path class="pele-marker" d="M769.34,83.5L761.34,86.86L761.34,80.14Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_F_Q_0"><path d="M899.46,83.5C916.96,83.5 916.96,110 934.46,110L940.46,110"/><path class="pele-marker" d="M947.46,110L939.46,113.36L939.46,106.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_D_Q_0"><path d="M721.34,126C745.34,126 745.34,152.5 769.34,152.5L899.46,152.5C916.96,152.5 916.96,126 934.46,126L940.46,126"/><path class="pele-marker" d="M947.46,126L939.46,129.36L939.46,122.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="S1" transform="translate(92.06,57)"><rect x="-76.06" y="-41" width="152.12" height="82" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-6.8">로컬 DB</tspan><tspan x="0" y="22.2">검색용 사본</tspan></text></g><g class="pele-node pele-shape-rect" data-id="A" transform="translate(267.12,118)"><rect x="-51" y="-41" width="102" height="82" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-6.8">도구별</tspan><tspan x="0" y="22.2">어댑터</tspan></text></g><g class="pele-node pele-shape-rect" data-id="S2" transform="translate(103.06,179)"><rect x="-65.06" y="-41" width="130.12" height="82" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-6.8">대화 파일</tspan><tspan x="0" y="22.2">JSONL</tspan></text></g><g class="pele-node pele-shape-rect" data-id="N" transform="translate(454.67,118)"><rect x="-88.55" y="-41" width="177.11" height="82" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-6.8">공통 이벤트</tspan><tspan x="0" y="22.2">ID · 수집 범위</tspan></text></g><g class="pele-node pele-shape-cyl" data-id="D" transform="translate(656.28,118)"><path d="M-65.06,-41A65.06,9.29 0 0 1 65.06,-41V41A65.06,9.29 0 0 1 -65.06,41Z" fill="var(--_s)" stroke="var(--_b)"/><path d="M-65.06,-41A65.06,9.29 0 0 0 65.06,-41" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-2.15">SQLite</tspan><tspan x="0" y="26.85">변경 이력</tspan></text></g><g class="pele-node pele-shape-rect" data-id="F" transform="translate(834.4,83.5)"><rect x="-65.06" y="-41" width="130.12" height="82" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-6.8">FTS5</tspan><tspan x="0" y="22.2">검색 색인</tspan></text></g><g class="pele-node pele-shape-rect" data-id="Q" transform="translate(1047.01,118)"><rect x="-99.55" y="-28.5" width="199.11" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">검색 · 문맥 확인</text></g></g></svg>

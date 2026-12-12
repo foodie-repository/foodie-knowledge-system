@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.privacy-deny.local.txt
+.DS_Store
+*.log
+/output/

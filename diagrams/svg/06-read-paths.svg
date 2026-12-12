@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 1276 150" width="1276" height="150" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,&quot;JetBrains Mono&quot;, &quot;SFMono-Regular&quot;, Menlo, Consolas, monospace);font:22px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,&quot;Pretendard&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart" aria-labelledby="d-06-read-paths-title" aria-describedby="d-06-read-paths-desc">
+<style>
+svg.pele {
+  color-scheme: light dark;
+  --pele-bg: light-dark(#ffffff, #0f172a);
+  --pele-fg: light-dark(#0f172a, #e2e8f0);
+  --pele-muted: light-dark(#475569, #94a3b8);
+  --pele-line: light-dark(#334155, #94a3b8);
+  --pele-surface: light-dark(#f8fafc, #1e293b);
+  --pele-surface-alt: light-dark(#f1f5f9, #162032);
+  --pele-border: light-dark(#94a3b8, #475569);
+  --pele-accent: light-dark(#2563eb, #60a5fa);
+  background: var(--pele-bg);
+  --pele-radius: 8px;
+  border-radius: 8px;
+}
+.pele-node > :is(rect, path, polygon, ellipse) {
+  stroke-width: 1.5;
+}
+.pele-node[data-id="H"] > rect,
+.pele-node[data-id="HM"] > polygon,
+.pele-node[data-id="D"] > path,
+.pele-node[data-id="PID"] > rect {
+  fill: light-dark(#e7f0ff, #172d55);
+  stroke: var(--pele-accent);
+  stroke-width: 2;
+}
+.pele-edge path:not(.pele-marker) {
+  stroke-width: 1.6;
+}
+</style><title id="d-06-read-paths-title">현재 상태와 결정 배경을 찾는 두 경로</title><desc id="d-06-read-paths-desc">허브가 안내한 원본으로 현재 상태를 확인한다. 배경이 빠진 경우에만 대화 기록을 찾아 원본과 대조한다.</desc><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_U_H_0"><path d="M141.78,69L182.78,69"/><path class="pele-marker" d="M189.78,69L181.78,72.36L181.78,65.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_H_P_0"><path d="M319.9,69L360.9,69"/><path class="pele-marker" d="M367.9,69L359.9,72.36L359.9,65.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_P_D_0"><path d="M498.01,61C568.66,61 568.66,32.5 639.3,32.5L919.41,32.5C993.05,32.5 993.05,61 1066.69,61L1072.69,61"/><path class="pele-marker" d="M1079.69,61L1071.69,64.36L1071.69,57.64Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_P_L_0"><path d="M498.01,77C508.26,77 508.26,105.5 518.51,105.5L632.3,105.5" stroke-dasharray="3 4"/><path class="pele-marker" d="M639.3,105.5L631.3,108.86L631.3,102.14Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_L_S_0"><path d="M741.3,105.5L782.3,105.5"/><path class="pele-marker" d="M789.3,105.5L781.3,108.86L781.3,102.14Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_S_D_0"><path d="M919.41,105.5L1052.19,105.5C1059.88,105.5 1059.88,77 1067.57,77L1072.69,77"/><path class="pele-marker" d="M1079.69,77L1071.69,80.36L1071.69,73.64Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="19"><g class="pele-edge-label" data-id="L_P_D_0"><rect x="645.66" y="18" width="89.28" height="29" rx="3" fill="var(--_bg)"/><text x="690.3" y="39.15" text-anchor="middle">근거 충분</text></g><g class="pele-edge-label" data-id="L_P_L_0"><rect x="520.51" y="91" width="89.28" height="29" rx="3" fill="var(--_bg)"/><text x="565.16" y="112.15" text-anchor="middle">배경 부족</text></g><g class="pele-edge-label" data-id="L_S_D_0"><rect x="941.91" y="91" width="108.28" height="29" rx="3" fill="var(--_bg)"/><text x="996.05" y="112.15" text-anchor="middle">원본과 대조</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect" data-id="U" transform="translate(78.89,69)"><rect x="-62.89" y="-28.5" width="125.78" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">사람 · AI</text></g><g class="pele-node pele-shape-rect" data-id="H" transform="translate(254.84,69)"><rect x="-65.06" y="-28.5" width="130.12" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">허브 안내</text></g><g class="pele-node pele-shape-rect" data-id="P" transform="translate(432.96,69)"><rect x="-65.06" y="-28.5" width="130.12" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">원본 확인</text></g><g class="pele-node pele-shape-rect" data-id="D" transform="translate(1169.81,69)"><rect x="-90.12" y="-28.5" width="180.23" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">현재 상태 판단</text></g><g class="pele-node pele-shape-rect" data-id="L" transform="translate(690.3,105.5)"><rect x="-51" y="-28.5" width="102" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">연대기</text></g><g class="pele-node pele-shape-rect" data-id="S" transform="translate(854.35,105.5)"><rect x="-65.06" y="-28.5" width="130.12" height="57" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="7.7" text-anchor="middle">세션 검색</text></g></g></svg>

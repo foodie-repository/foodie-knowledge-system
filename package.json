@@ -1,0 +1,22 @@
+{
+  "name": "foodie-knowledge-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "다중 AI 에이전트 환경의 개인 지식 베이스 아키텍처 시각화(Pele, Marp, 인터랙티브 HTML)",
+  "scripts": {
+    "build:diagrams": "node scripts/build-diagrams.mjs",
+    "build:slides:html": "marp slides/deck.md --theme-set slides/theme.css --html -o dist/slides.html",
+    "build:slides:pdf": "node scripts/build-pdf.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "build": "npm run build:diagrams && npm run build:slides:html && npm run build:slides:pdf && npm run build:site && npm run check:privacy",
+    "build:ci": "npm run build:diagrams && marp slides/deck.md --theme-set slides/theme.css --html -o output/pages/slides.html && node scripts/build-site.mjs --pages && npm run check:privacy",
+    "verify:render": "python3 -B scripts/verify-render.py"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.5.1",
+    "marked": "^15.0.0",
+    "pele": "^1.13.0"
+  }
+}
