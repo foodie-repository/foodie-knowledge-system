@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인 지식 베이스의 구조 · 시안 비교</title>
+<style>
+:root {
+  --foreground:#1a2540;
+  --muted-foreground:#4a5871;
+  --border:#d0d6e1;
+  --secondary:#f0f4f8;
+  --primary:#203969;
+  --primary-foreground:white;
+  --ring:#3065c5;
+  --radius:8px;
+  --font-sans:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+main {max-width:1440px;margin:auto;padding:24px 3%}
+
+* {box-sizing:border-box}
+body {margin:0;font-family:var(--font-sans);color:var(--foreground);word-break:keep-all}
+fieldset {border:0;min-width:0;padding:0;margin:0}
+.options {display:flex;gap:6px;margin-bottom:12px}
+input {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+label {display:flex;flex:1;justify-content:center;align-items:center;gap:6px;padding:10px 0;border-radius:var(--radius);background:var(--secondary);font-size:clamp(12px,2vw,16px);cursor:pointer;font-weight:600}
+input:checked + label {background:var(--primary);color:var(--primary-foreground)}
+input:focus-visible + label {outline:2px solid var(--ring);outline-offset:2px}
+.plates {display:grid;gap:18px}
+figure {margin:0;min-width:0}
+svg {display:block;width:100%;height:auto}
+figcaption {padding:12px 0 6px;font-size:14px;line-height:1.55;color:var(--foreground)}
+strong {color:var(--foreground);margin-right:12px}
+fieldset:has(#a:checked) figure:not(.a),
+fieldset:has(#b:checked) figure:not(.b),
+fieldset:has(#c:checked) figure:not(.c) {display:none}
+@media(min-width:1120px) {
+  fieldset:has(#all:checked) .plates {grid-template-columns:repeat(3,minmax(0,1fr))}
+  main:has(#all:checked) {max-width:none}
+}
+@media(max-width:540px) {
+  label {flex-direction:column;gap:2px;font-size:11px;letter-spacing:-.3px}
+  b {font-size:14px}
+  strong {display:block}
+}
+@media print {
+  .options {display:none}
+  figure {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<fieldset aria-label="아키텍처 디자인 시안 선택">
+<div class="options">
+<input type="radio" name="design" id="a" checked><label for="a"><b>A</b>테크니컬</label>
+<input type="radio" name="design" id="b"><label for="b"><b>B</b>인포그래픽</label>
+<input type="radio" name="design" id="c"><label for="c"><b>C</b>아이소메트릭</label>
+<input type="radio" name="design" id="all"><label for="all">모두 보기</label>
+</div>
+<div class="plates" aria-live="polite">
+<figure class="a">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="atitle adesc" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="atitle">개인 지식 베이스의 구조</title>
+<desc id="adesc">사람과 AI는 지식 허브에서 프로젝트 원본의 위치를 찾습니다. 대화는 로컬에 분류해 저장합니다. 큐레이터의 제안을 검증하고 사람이 승인하면 지식 허브 또는 전역 지침과 스킬에 반영합니다. 지침과 스킬은 AI 도구에 동기화합니다.</desc>
+<defs>
+<marker id="aflow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#aac2da" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="aapprove" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#ffbf62" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="aref" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#72cafa" d="M0 0L6 3L0 6Z"/></marker>
+<pattern id="agrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#16324d" fill="none" stroke-width="1"/><circle r="1.4" fill="#426481"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#08182b" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#agrid)" stroke="none" stroke-width="2"/>
+<path d="M64 148H1536M64 812H1536" fill="none" stroke="#355472" stroke-width="1.5" />
+<text x="64" y="56" fill="#62e3c3" font-size="18" font-weight="600" text-anchor="start" letter-spacing="2" font-family="Menlo,Consolas,monospace">FOODIE  /  KNOWLEDGE SYSTEM</text>
+<text x="64" y="116" fill="#f3f8ff" font-size="48" font-weight="750" text-anchor="start" letter-spacing="-0.8" >개인 지식 베이스의 구조</text>
+<path d="M1408 64l-20 44" fill="none" stroke="#355472" stroke-width="8" />
+<path d="M1440 64l-20 44" fill="none" stroke="#355472" stroke-width="8" />
+<path d="M1472 64l-20 44" fill="none" stroke="#355472" stroke-width="8" />
+<path d="M1504 64l-20 44" fill="none" stroke="#ffbf62" stroke-width="8" />
+<path d="M368 320H648" fill="none" stroke="#72cafa" stroke-width="3" marker-end="url(#aref)" stroke-dasharray="8 10"/>
+<path d="M952 320H1208" fill="none" stroke="#72cafa" stroke-width="3" marker-end="url(#aref)" stroke-dasharray="8 10"/>
+<path d="M232 420V552" fill="none" stroke="#aac2da" stroke-width="3" marker-end="url(#aflow)" />
+<path d="M364 636H424" fill="none" stroke="#aac2da" stroke-width="3" marker-end="url(#aflow)" />
+<path d="M624 636H692" fill="none" stroke="#aac2da" stroke-width="3" marker-end="url(#aflow)" />
+<path d="M800 532V464" fill="none" stroke="#ffbf62" stroke-width="3" marker-end="url(#aapprove)" />
+<path d="M908 636H1184" fill="none" stroke="#ffbf62" stroke-width="3" marker-end="url(#aapprove)" />
+<path d="M1336 720V748Q1336 772 1312 772H88Q64 772 64 748V344Q64 320 88 320H100" fill="none" stroke="#aac2da" stroke-width="3" marker-end="url(#aflow)" />
+<rect x="448" y="282" width="120" height="32" rx="4" fill="#08182b" stroke="none" stroke-width="2"/>
+<text x="508" y="304" fill="#72cafa" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >안내 조회</text>
+<rect x="1020" y="282" width="120" height="32" rx="4" fill="#08182b" stroke="none" stroke-width="2"/>
+<text x="1080" y="304" fill="#72cafa" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >위치 참조</text>
+<rect x="258" y="470" width="108" height="32" rx="4" fill="#08182b" stroke="none" stroke-width="2"/>
+<text x="312" y="492" fill="#aac2da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >대화 수집</text>
+<rect x="828" y="482" width="120" height="32" rx="4" fill="#08182b" stroke="none" stroke-width="2"/>
+<text x="888" y="504" fill="#ffbf62" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >지식 반영</text>
+<rect x="986" y="594" width="124" height="32" rx="4" fill="#08182b" stroke="none" stroke-width="2"/>
+<text x="1048" y="616" fill="#ffbf62" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >규칙 반영</text>
+<rect x="634" y="758" width="204" height="32" rx="4" fill="#08182b" stroke="none" stroke-width="2"/>
+<text x="736" y="780" fill="#aac2da" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >AI 도구에 동기화</text>
+<g transform="translate(800 320) scale(1)" >
+<ellipse cx="0" cy="0" rx="128" ry="128" fill="#103454" stroke="#72cafa" stroke-width="2" />
+<ellipse cx="0" cy="0" rx="138" ry="138" fill="none" stroke="#72cafa" stroke-width="2" stroke-dasharray="64 24 2 24" opacity=".55"/>
+<g transform="rotate(0)"><ellipse cx="0" cy="-128" rx="4" ry="4" fill="#72cafa" stroke="none" stroke-width="2" />
+</g><g transform="rotate(90)"><ellipse cx="0" cy="-128" rx="4" ry="4" fill="#72cafa" stroke="none" stroke-width="2" />
+</g><g transform="rotate(180)"><ellipse cx="0" cy="-128" rx="4" ry="4" fill="#72cafa" stroke="none" stroke-width="2" />
+</g><g transform="rotate(270)"><ellipse cx="0" cy="-128" rx="4" ry="4" fill="#72cafa" stroke="none" stroke-width="2" />
+</g><g transform="translate(0 -44) scale(1.1)" >
+<path d="M-32-20Q-16-28 0-16Q16-28 32-20V26Q16 18 0 30Q-16 18-32 26ZM0-16V30M-22-8l12 2M-22 4l12 2M10-6l12-2M10 6l12-2" fill="#103454" stroke="#72cafa" stroke-width="4" />
+</g>
+<text x="0" y="36" fill="#f3f8ff" font-size="40" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >지식 허브</text>
+<text x="0" y="76" fill="#aac2da" font-size="23" font-weight="500" text-anchor="middle" letter-spacing="-0.8" >안내 · 결정 기록</text>
+</g>
+<g transform="translate(800 636) scale(1)" >
+<ellipse cx="0" cy="0" rx="88" ry="88" fill="#372d24" stroke="#ffbf62" stroke-width="2" />
+<ellipse cx="0" cy="0" rx="98" ry="98" fill="none" stroke="#ffbf62" stroke-width="2" stroke-dasharray="64 24 2 24" opacity=".55"/>
+<g transform="rotate(0)"><ellipse cx="0" cy="-88" rx="4" ry="4" fill="#ffbf62" stroke="none" stroke-width="2" />
+</g><g transform="rotate(90)"><ellipse cx="0" cy="-88" rx="4" ry="4" fill="#ffbf62" stroke="none" stroke-width="2" />
+</g><g transform="rotate(180)"><ellipse cx="0" cy="-88" rx="4" ry="4" fill="#ffbf62" stroke="none" stroke-width="2" />
+</g><g transform="rotate(270)"><ellipse cx="0" cy="-88" rx="4" ry="4" fill="#ffbf62" stroke="none" stroke-width="2" />
+</g><g transform="translate(0 -24) scale(0.86)" >
+<ellipse cx="-8" cy="-14" rx="14" ry="14" fill="#372d24" stroke="#ffbf62" stroke-width="4" />
+<path d="M-36 24v-4Q-32 4-8 4L0 5M6 18l10 10 20-24" fill="none" stroke="#ffbf62" stroke-width="5" />
+</g>
+<text x="0" y="40" fill="#ffbf62" font-size="27" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >사람의 승인</text>
+</g>
+<g transform="translate(232 320) scale(1)" >
+<path d="M-108 -84H124V68l-16 16H-124V-68Z" fill="#0e243d" stroke="#355472" stroke-width="2" />
+<path d="M-120 -72l8-8h40M120 72l-8 8h-40" fill="none" stroke="#62e3c3" stroke-width="3" />
+<g transform="translate(0 -36) scale(0.85)" >
+<rect x="-36" y="-28" width="72" height="56" rx="6" fill="#0e243d" stroke="#62e3c3" stroke-width="4"/>
+<path d="M-36-12H36M-24-20h1M-14-20h1M-18 0l10 8-10 8M4 16h14" fill="none" stroke="#62e3c3" stroke-width="4" />
+</g>
+<text x="0" y="26" fill="#f3f8ff" font-size="30" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >사람과 AI</text>
+<text x="0" y="60" fill="#aac2da" font-size="21" font-weight="500" text-anchor="middle" letter-spacing="-0.8" >네 가지 AI 도구</text>
+</g>
+<g transform="translate(1368 320) scale(1)" >
+<path d="M-132 -84H148V68l-16 16H-148V-68Z" fill="#0e243d" stroke="#355472" stroke-width="2" />
+<path d="M-144 -72l8-8h40M144 72l-8 8h-40" fill="none" stroke="#72cafa" stroke-width="3" />
+<g transform="translate(0 -36) scale(0.85)" >
+<path d="M-36 24V-24h28l8 8h32v40ZM-36 24l8-28h68l-8 28Z" fill="#0e243d" stroke="#72cafa" stroke-width="4" />
+</g>
+<text x="0" y="26" fill="#f3f8ff" font-size="30" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >프로젝트 원본</text>
+<text x="0" y="60" fill="#aac2da" font-size="21" font-weight="500" text-anchor="middle" letter-spacing="-0.8" >문서 · 코드 · 데이터</text>
+</g>
+<g transform="translate(232 636) scale(1)" >
+<path d="M-108 -84H124V68l-16 16H-124V-68Z" fill="#0e243d" stroke="#355472" stroke-width="2" />
+<path d="M-120 -72l8-8h40M120 72l-8 8h-40" fill="none" stroke="#62e3c3" stroke-width="3" />
+<g transform="translate(0 -36) scale(0.85)" >
+<path d="M-28-20V20a28 10 0 0 0 56 0v-40M-28-8a28 10 0 0 0 56 0M-28 6a28 10 0 0 0 56 0" fill="#0e243d" stroke="#62e3c3" stroke-width="4" />
+<ellipse cx="0" cy="-20" rx="28" ry="10" fill="#0e243d" stroke="#62e3c3" stroke-width="4" />
+</g>
+<text x="0" y="26" fill="#f3f8ff" font-size="30" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >로컬 세션 기록</text>
+<text x="0" y="60" fill="#aac2da" font-size="21" font-weight="500" text-anchor="middle" letter-spacing="-0.8" >작업 경로별 분류 · 검색</text>
+</g>
+<g transform="translate(524 636) scale(1)" >
+<path d="M-76 -84H92V68l-16 16H-92V-68Z" fill="#0e243d" stroke="#355472" stroke-width="2" />
+<path d="M-88 -72l8-8h40M88 72l-8 8h-40" fill="none" stroke="#aac2da" stroke-width="3" />
+<g transform="translate(0 -36) scale(0.85)" >
+<path d="M-32-24H32L8 4V22L-8 30V4Z" fill="#0e243d" stroke="#aac2da" stroke-width="4" />
+<path d="M-12-12H12" fill="none" stroke="#aac2da" stroke-width="4" />
+</g>
+<text x="0" y="26" fill="#f3f8ff" font-size="30" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >큐레이터</text>
+<text x="0" y="60" fill="#aac2da" font-size="21" font-weight="500" text-anchor="middle" letter-spacing="-0.8" >제안 · 검증</text>
+</g>
+<g transform="translate(1336 636) scale(1)" >
+<path d="M-124 -84H140V68l-16 16H-140V-68Z" fill="#0e243d" stroke="#355472" stroke-width="2" />
+<path d="M-136 -72l8-8h40M136 72l-8 8h-40" fill="none" stroke="#ffbf62" stroke-width="3" />
+<g transform="translate(0 -36) scale(0.85)" >
+<path d="M-32-20H32M-32 0H32M-32 20H32" fill="none" stroke="#ffbf62" stroke-width="4" />
+<ellipse cx="-16" cy="-20" rx="6" ry="6" fill="#0e243d" stroke="#ffbf62" stroke-width="4" />
+<ellipse cx="16" cy="0" rx="6" ry="6" fill="#0e243d" stroke="#ffbf62" stroke-width="4" />
+<ellipse cx="-8" cy="20" rx="6" ry="6" fill="#0e243d" stroke="#ffbf62" stroke-width="4" />
+</g>
+<text x="0" y="26" fill="#f3f8ff" font-size="30" font-weight="650" text-anchor="middle" letter-spacing="-0.8" >전역 지침 · 스킬</text>
+<text x="0" y="60" fill="#aac2da" font-size="21" font-weight="500" text-anchor="middle" letter-spacing="-0.8" >공통 작업 규칙</text>
+</g>
+<path d="M64 856H116" fill="none" stroke="#72cafa" stroke-width="3" marker-end="url(#aref)" stroke-dasharray="8 10"/>
+<text x="136" y="864" fill="#aac2da" font-size="22" font-weight="550" text-anchor="start" letter-spacing="-0.8" >정보 조회</text>
+<path d="M312 856H364" fill="none" stroke="#aac2da" stroke-width="3" marker-end="url(#aflow)" />
+<text x="384" y="864" fill="#aac2da" font-size="22" font-weight="550" text-anchor="start" letter-spacing="-0.8" >수집 · 전달</text>
+<path d="M568 856H620" fill="none" stroke="#ffbf62" stroke-width="3" marker-end="url(#aapprove)" />
+<text x="640" y="864" fill="#ffbf62" font-size="22" font-weight="550" text-anchor="start" letter-spacing="-0.8" >승인 후 반영</text>
+<text x="1536" y="864" fill="#f3f8ff" font-size="24" font-weight="600" text-anchor="end" letter-spacing="-0.8" >현재 기준은 프로젝트 원본에서 확인합니다.</text>
+</svg>
+<figcaption><strong>A · 다크 테크니컬</strong>허브에서 원본을 찾는 점선과 승인 뒤에 갈라지는 주황색 선을 따라가 보세요.</figcaption>
+</figure>
+<figure class="b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="btitle bdesc" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="btitle">개인 지식 베이스의 구조</title>
+<desc id="bdesc">사람과 AI는 지식 허브에서 프로젝트 원본의 위치를 찾습니다. 대화는 로컬에 분류해 저장합니다. 큐레이터의 제안을 검증하고 사람이 승인하면 지식 허브 또는 전역 지침과 스킬에 반영합니다. 지침과 스킬은 AI 도구에 동기화합니다.</desc>
+<defs>
+<marker id="bflow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#455871" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="bapprove" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#c43c20" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="bref" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#2456cc" d="M0 0L6 3L0 6Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="68" y="96" fill="#162944" font-size="54" font-weight="800" text-anchor="start" letter-spacing="-2" >개인 지식 베이스의 구조</text>
+<text x="1532" y="92" fill="#2456cc" font-size="18" font-weight="600" text-anchor="end" letter-spacing="2" font-family="Menlo,Consolas,monospace">FOODIE   /   KNOWLEDGE SYSTEM</text>
+<path d="M68 136H1532" fill="none" stroke="#162944" stroke-width="4" />
+<path d="M68 356H1532M68 576H1532" fill="none" stroke="#c5cbd1" stroke-width="2" />
+<path d="M68 800H1532" fill="none" stroke="#162944" stroke-width="3" />
+<g transform="translate(0 244) scale(1)" >
+<text x="68" y="-40" fill="#2456cc" font-size="20" font-weight="600" text-anchor="start" letter-spacing="2" font-family="Menlo,Consolas,monospace">01   LOOK UP</text>
+<text x="68" y="12" fill="#162944" font-size="32" font-weight="750" text-anchor="start" letter-spacing="-1.2" >현재 기준은 어디서 찾을까?</text>
+<text x="68" y="56" fill="#455871" font-size="23" font-weight="500" text-anchor="start" letter-spacing="-0.8" >허브가 원본의 위치를 알려 줍니다.</text>
+<path d="M676 0h164" fill="none" stroke="#2456cc" stroke-width="3" marker-end="url(#bref)" stroke-dasharray="8 10"/>
+<rect x="674" y="-42" width="164" height="32" rx="4" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="756" y="-20" fill="#2456cc" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >안내 조회</text>
+<path d="M1064 0h164" fill="none" stroke="#2456cc" stroke-width="3" marker-end="url(#bref)" stroke-dasharray="8 10"/>
+<rect x="1062" y="-42" width="164" height="32" rx="4" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="1144" y="-20" fill="#2456cc" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >위치 참조</text>
+<g transform="translate(564 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<rect x="-52" y="-36" width="104" height="68" rx="8" fill="#dde8ff" stroke="#162944" stroke-width="3"/>
+<path d="M-52-16H52M-40-26h1M-30-26h1" fill="none" stroke="#162944" stroke-width="4" />
+<path d="M-32-4l12 10-12 10M-8 16h20" fill="none" stroke="#2456cc" stroke-width="4" />
+<path d="M36-18Q38-36 54-38Q38-40 36-56Q34-40 18-38Q34-36 36-18Z" fill="#ffd161" stroke="#162944" stroke-width="3" />
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >사람과 AI</text>
+</g>
+<g transform="translate(952 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<path d="M-52-20Q-26-32 0-16Q26-32 52-20V40Q26 28 0 44Q-26 28-52 40Z" fill="#2456cc" stroke="#162944" stroke-width="3" />
+<path d="M-48-32Q-24-44 0-28Q24-44 48-32V28Q24 16 0 32Q-24 16-48 28ZM0-28V32M-36-16l24 4M-36-4l24 4M-36 8l12 2" fill="#fffcf4" stroke="#162944" stroke-width="3" />
+<path d="M16-34v36l8-8 8 4v-34Z" fill="#dde8ff" stroke="#162944" stroke-width="2" />
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >지식 허브</text>
+</g>
+<g transform="translate(1340 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<path d="M-54 36V-28h36l12 8h52v56Z" fill="#dde8ff" stroke="#162944" stroke-width="3" />
+<rect x="-28" y="-40" width="60" height="68" rx="3" fill="#fffcf4" stroke="#162944" stroke-width="3"/>
+<path d="M-16-28h32M-16-16H4" fill="none" stroke="#162944" stroke-width="3" />
+<path d="M-54 36l12-40H60L46 36Z" fill="#2456cc" stroke="#162944" stroke-width="3" />
+<path d="M-28 8h24" fill="none" stroke="#fffcf4" stroke-width="4" />
+</g>
+<text x="0" y="72" fill="#2456cc" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >프로젝트 원본</text>
+</g>
+</g>
+<g transform="translate(0 464) scale(1)" >
+<text x="68" y="-40" fill="#162944" font-size="20" font-weight="600" text-anchor="start" letter-spacing="2" font-family="Menlo,Consolas,monospace">02   STORE</text>
+<text x="68" y="12" fill="#162944" font-size="32" font-weight="750" text-anchor="start" letter-spacing="-1.2" >대화는 어디에 남을까?</text>
+<text x="68" y="56" fill="#455871" font-size="23" font-weight="500" text-anchor="start" letter-spacing="-0.8" >작업 경로에 따라 프로젝트를 구분합니다.</text>
+<path d="M676 0h164" fill="none" stroke="#455871" stroke-width="3" marker-end="url(#bflow)" />
+<rect x="674" y="-42" width="164" height="32" rx="4" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="756" y="-20" fill="#162944" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >읽기 전용 수집</text>
+<path d="M1064 0h164" fill="none" stroke="#455871" stroke-width="3" marker-end="url(#bflow)" />
+<rect x="1062" y="-42" width="164" height="32" rx="4" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="1144" y="-20" fill="#162944" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >저장 · 검색</text>
+<g transform="translate(564 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<path d="M-12-12h64v44H40v12L24 32h-36Z" fill="#dde8ff" stroke="#162944" stroke-width="3" />
+<path d="M-52-40H20V8H-20L-36 24V8H-52Z" fill="#fffcf4" stroke="#162944" stroke-width="3" />
+<ellipse cx="-32" cy="-16" rx="4" ry="4" fill="#2456cc" stroke="none" stroke-width="2" />
+<ellipse cx="-16" cy="-16" rx="4" ry="4" fill="#2456cc" stroke="none" stroke-width="2" />
+<ellipse cx="0" cy="-16" rx="4" ry="4" fill="#2456cc" stroke="none" stroke-width="2" />
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >AI 도구의 대화</text>
+</g>
+<g transform="translate(952 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<g transform="translate(-40 0) scale(1)" >
+<rect x="-12" y="0" width="24" height="36" rx="3" fill="#dde8ff" stroke="#162944" stroke-width="3"/>
+<path d="M-12 12H12" fill="none" stroke="#162944" stroke-width="2" />
+<ellipse cx="0" cy="-24" rx="8" ry="8" fill="#dde8ff" stroke="#162944" stroke-width="3" />
+</g>
+<g transform="translate(0 0) scale(1)" >
+<rect x="-12" y="0" width="24" height="36" rx="3" fill="#ffd161" stroke="#162944" stroke-width="3"/>
+<path d="M-12 12H12" fill="none" stroke="#162944" stroke-width="2" />
+<ellipse cx="0" cy="-24" rx="8" ry="8" fill="#ffd161" stroke="#162944" stroke-width="3" />
+</g>
+<g transform="translate(40 0) scale(1)" >
+<rect x="-12" y="0" width="24" height="36" rx="3" fill="#2456cc" stroke="#162944" stroke-width="3"/>
+<path d="M-12 12H12" fill="none" stroke="#162944" stroke-width="2" />
+<ellipse cx="0" cy="-24" rx="8" ry="8" fill="#2456cc" stroke="#162944" stroke-width="3" />
+</g>
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >프로젝트별 분류</text>
+</g>
+<g transform="translate(1340 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<g transform="translate(0 24) scale(1)" >
+<path d="M-40-8V8a40 12 0 0 0 80 0V-8" fill="#dde8ff" stroke="#162944" stroke-width="3" />
+<ellipse cx="0" cy="-8" rx="40" ry="12" fill="#fffcf4" stroke="#162944" stroke-width="3" />
+<ellipse cx="-24" cy="8" rx="3" ry="3" fill="#162944" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(0 0) scale(1)" >
+<path d="M-40-8V8a40 12 0 0 0 80 0V-8" fill="#dde8ff" stroke="#162944" stroke-width="3" />
+<ellipse cx="0" cy="-8" rx="40" ry="12" fill="#fffcf4" stroke="#162944" stroke-width="3" />
+<ellipse cx="-24" cy="8" rx="3" ry="3" fill="#162944" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(0 -24) scale(1)" >
+<path d="M-40-8V8a40 12 0 0 0 80 0V-8" fill="#dde8ff" stroke="#162944" stroke-width="3" />
+<ellipse cx="0" cy="-8" rx="40" ry="12" fill="#fffcf4" stroke="#162944" stroke-width="3" />
+<ellipse cx="-24" cy="8" rx="3" ry="3" fill="#162944" stroke="none" stroke-width="2" />
+</g>
+<ellipse cx="36" cy="8" rx="19" ry="19" fill="#fffcf4" stroke="#162944" stroke-width="4" />
+<path d="M50 22l16 16" fill="none" stroke="#162944" stroke-width="6" />
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >로컬 세션 기록</text>
+</g>
+</g>
+<g transform="translate(0 684) scale(1)" >
+<text x="68" y="-40" fill="#c43c20" font-size="20" font-weight="600" text-anchor="start" letter-spacing="2" font-family="Menlo,Consolas,monospace">03   REVIEW</text>
+<text x="68" y="12" fill="#162944" font-size="32" font-weight="750" text-anchor="start" letter-spacing="-1.2" >어떤 변경을 반영할까?</text>
+<text x="68" y="56" fill="#455871" font-size="23" font-weight="500" text-anchor="start" letter-spacing="-0.8" >로컬 기록을 검토해 변경을 제안합니다.</text>
+<path d="M676 0h164" fill="none" stroke="#c43c20" stroke-width="3" marker-end="url(#bapprove)" />
+<rect x="674" y="-42" width="164" height="32" rx="4" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="756" y="-20" fill="#c43c20" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >자동 검증</text>
+<path d="M1064 0h164" fill="none" stroke="#c43c20" stroke-width="3" marker-end="url(#bapprove)" />
+<rect x="1062" y="-42" width="164" height="32" rx="4" fill="#fffcf4" stroke="none" stroke-width="2"/>
+<text x="1144" y="-20" fill="#c43c20" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >승인 후 반영</text>
+<g transform="translate(564 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<rect x="-40" y="-28" width="60" height="68" rx="4" fill="#ffdfc6" stroke="#162944" stroke-width="3"/>
+<rect x="-28" y="-44" width="60" height="68" rx="4" fill="#fffcf4" stroke="#162944" stroke-width="3"/>
+<path d="M-16-28H16M-16-16H4M-16-4H16" fill="none" stroke="#162944" stroke-width="3" />
+<g transform="translate(28 20) scale(0.64)" >
+<g transform="translate(0 0) scale(1)" >
+<path d="M-32-24H32L8 4V22L-8 30V4Z" fill="#ffd161" stroke="#162944" stroke-width="4" />
+<path d="M-12-12H12" fill="none" stroke="#162944" stroke-width="4" />
+</g>
+</g>
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >큐레이터의 제안</text>
+</g>
+<g transform="translate(952 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<ellipse cx="0" cy="0" rx="44" ry="44" fill="#ffdfc6" stroke="#162944" stroke-width="3" />
+<g transform="translate(-2 -2) scale(0.88)" >
+<ellipse cx="-8" cy="-14" rx="14" ry="14" fill="#ffdfc6" stroke="#162944" stroke-width="4" />
+<path d="M-36 24v-4Q-32 4-8 4L0 5M6 18l10 10 20-24" fill="none" stroke="#162944" stroke-width="5" />
+</g>
+<path d="M4 12l10 10 20-24" fill="none" stroke="#c43c20" stroke-width="6" />
+</g>
+<text x="0" y="72" fill="#162944" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >사람의 검토</text>
+</g>
+<g transform="translate(1340 0) scale(1)" >
+<g transform="translate(0 -24) scale(1.1)" >
+<g transform="translate(-32 0) scale(0.72)" >
+<path d="M-52-20Q-26-32 0-16Q26-32 52-20V40Q26 28 0 44Q-26 28-52 40Z" fill="#2456cc" stroke="#162944" stroke-width="3" />
+<path d="M-48-32Q-24-44 0-28Q24-44 48-32V28Q24 16 0 32Q-24 16-48 28ZM0-28V32M-36-16l24 4M-36-4l24 4M-36 8l12 2" fill="#fffcf4" stroke="#162944" stroke-width="3" />
+<path d="M16-34v36l8-8 8 4v-34Z" fill="#dde8ff" stroke="#162944" stroke-width="2" />
+</g>
+<g transform="translate(40 0) scale(0.8)" >
+<rect x="-36" y="-40" width="72" height="80" rx="8" fill="#ffdfc6" stroke="#162944" stroke-width="4"/>
+<g transform="translate(0 0) scale(0.8)" >
+<path d="M-32-20H32M-32 0H32M-32 20H32" fill="none" stroke="#162944" stroke-width="4" />
+<ellipse cx="-16" cy="-20" rx="6" ry="6" fill="#fffcf4" stroke="#162944" stroke-width="4" />
+<ellipse cx="16" cy="0" rx="6" ry="6" fill="#fffcf4" stroke="#162944" stroke-width="4" />
+<ellipse cx="-8" cy="20" rx="6" ry="6" fill="#fffcf4" stroke="#162944" stroke-width="4" />
+</g>
+</g>
+</g>
+<text x="0" y="72" fill="#c43c20" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >허브 또는 전역 지침·스킬</text>
+</g>
+</g>
+<ellipse cx="80" cy="852" rx="10" ry="10" fill="#2456cc" stroke="none" stroke-width="2" />
+<text x="108" y="860" fill="#162944" font-size="25" font-weight="600" text-anchor="start" letter-spacing="-0.8" >허브에는 안내와 결정 기록을 남깁니다.</text>
+<ellipse cx="808" cy="852" rx="10" ry="10" fill="#c43c20" stroke="none" stroke-width="2" />
+<text x="836" y="860" fill="#162944" font-size="25" font-weight="600" text-anchor="start" letter-spacing="-0.8" >전역 지침과 스킬은 AI 도구에 동기화합니다.</text>
+</svg>
+<figcaption><strong>B · 미니멀 인포그래픽</strong>한 줄에 질문 하나씩, 조회와 저장, 검토가 어떻게 다른지 읽어 보세요.</figcaption>
+</figure>
+<figure class="c">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="ctitle cdesc" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="ctitle">개인 지식 베이스의 구조</title>
+<desc id="cdesc">사람과 AI는 지식 허브에서 프로젝트 원본의 위치를 찾습니다. 대화는 로컬에 분류해 저장합니다. 큐레이터의 제안을 검증하고 사람이 승인하면 지식 허브 또는 전역 지침과 스킬에 반영합니다. 지침과 스킬은 AI 도구에 동기화합니다.</desc>
+<defs>
+<marker id="cflow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#4c5984" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="capprove" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#b94417" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="cref" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#5041bb" d="M0 0L6 3L0 6Z"/></marker>
+<pattern id="cgrid" width="96" height="48" patternUnits="userSpaceOnUse"><path d="M0 0L96 48M0 48L96 0" stroke="#e3e5fa" stroke-width="1" fill="none"/></pattern><linearGradient id="cmetal"><stop stop-color="#29aa9e"/><stop offset=".32" stop-color="#42cbb6"/><stop offset="1" stop-color="#136980"/></linearGradient><linearGradient id="cuser"><stop stop-color="#ffbd79"/><stop offset="1" stop-color="#ee672e"/></linearGradient><radialGradient id="chead" cx=".28" cy=".24" r=".78"><stop stop-color="#ffdda8"/><stop offset="1" stop-color="#ff8944"/></radialGradient></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#cgrid)" stroke="none" stroke-width="2"/>
+<text x="64" y="60" fill="#5041bb" font-size="18" font-weight="600" text-anchor="start" letter-spacing="2" font-family="Menlo,Consolas,monospace">FOODIE  /  KNOWLEDGE SYSTEM</text>
+<text x="64" y="116" fill="#222850" font-size="46" font-weight="800" text-anchor="start" letter-spacing="-0.8" >개인 지식 베이스의 구조</text>
+<path d="M268 350L484 242H564" fill="none" stroke="#5041bb" stroke-width="4" marker-end="url(#cref)" stroke-dasharray="8 10"/>
+<path d="M836 244H1156" fill="none" stroke="#5041bb" stroke-width="4" marker-end="url(#cref)" stroke-dasharray="8 10"/>
+<path d="M104 420L76 448V540L284 644" fill="none" stroke="#4c5984" stroke-width="4" marker-end="url(#cflow)" />
+<path d="M528 652H632" fill="none" stroke="#4c5984" stroke-width="4" marker-end="url(#cflow)" />
+<path d="M852 620L944 528" fill="none" stroke="#4c5984" stroke-width="4" marker-end="url(#cflow)" />
+<path d="M964 432L796 304" fill="none" stroke="#b94417" stroke-width="4" marker-end="url(#capprove)" />
+<path d="M1152 492L1352 592" fill="none" stroke="#b94417" stroke-width="4" marker-end="url(#capprove)" />
+<path d="M1496 664L1544 688V832H44V424L80 404" fill="none" stroke="#4c5984" stroke-width="3" marker-end="url(#cflow)" />
+<rect x="334" y="222" width="116" height="32" rx="4" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<text x="392" y="244" fill="#5041bb" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >안내 조회</text>
+<rect x="936" y="206" width="112" height="32" rx="4" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<text x="992" y="228" fill="#5041bb" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >위치 참조</text>
+<rect x="186" y="546" width="124" height="32" rx="4" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<text x="248" y="568" fill="#4c5984" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >대화 수집</text>
+<rect x="904" y="326" width="120" height="32" rx="4" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<text x="964" y="348" fill="#b94417" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >지식 반영</text>
+<rect x="1254" y="494" width="116" height="32" rx="4" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<text x="1312" y="516" fill="#b94417" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >규칙 반영</text>
+<rect x="604" y="818" width="392" height="32" rx="4" fill="#f2f3ff" stroke="none" stroke-width="2"/>
+<text x="800" y="840" fill="#4c5984" font-size="22" font-weight="600" text-anchor="middle" letter-spacing="-0.8" >전역 지침과 스킬을 AI 도구에 동기화</text>
+<g transform="translate(188 388) scale(1)" >
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<g transform="translate(8 36) scale(1)" >
+<path d="M0 0l-80 -40v-6l80 40Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l64 -32v-6l-64 32Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -6l-80 -40l64 -32l80 40Z" fill="#b6abff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(-12 8) scale(1)" >
+<path d="M0 0l-24 -12v-16l24 12Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 0l36 -18v-16l-36 18Z" fill="#222850" stroke="none" stroke-width="0" />
+<path d="M0 -16l-24 -12l36 -18l24 12Z" fill="#7358df" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(44 4) scale(1)" >
+<path d="M0 0l-104 -52v-76l104 52Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 0l10 -5v-76l-10 5Z" fill="#b6abff" stroke="none" stroke-width="0" />
+<path d="M0 -76l-104 -52l10 -5l104 52Z" fill="#222850" stroke="none" stroke-width="0" />
+</g>
+<path d="M36-8l-88-44v-60l88 44Z" fill="#283368" stroke="none" stroke-width="0" />
+<path d="M-40-88l12 16-12 4M-20-60l20 10" fill="none" stroke="#ccfff2" stroke-width="4" />
+<g transform="translate(64 12) scale(1)" >
+<path d="M0 0l-56 -28v-4l56 28Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 0l20 -10v-4l-20 10Z" fill="#222850" stroke="none" stroke-width="0" />
+<path d="M0 -4l-56 -28l20 -10l56 28Z" fill="#888cf0" stroke="none" stroke-width="0" />
+</g>
+<path d="M16 -18l42 21" fill="none" stroke="#fff" stroke-width="2" />
+<path d="M21 -20.5l42 21" fill="none" stroke="#fff" stroke-width="2" />
+<path d="M26 -23l42 21" fill="none" stroke="#fff" stroke-width="2" />
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >사람과 AI</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >여러 도구로 작업</text>
+</g>
+<g transform="translate(700 244) scale(1)" >
+<g transform="translate(0 0) scale(1.12)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<g transform="translate(0 32) scale(1)" >
+<path d="M0 0l-76 -38v-16l76 38Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l76 -38v-16l-76 38Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -16l-76 -38l76 -38l76 38Z" fill="#b6abff" stroke="none" stroke-width="0" />
+</g>
+<path d="M12 18l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<path d="M24 12l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<path d="M36 6l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<path d="M48 0l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<g transform="translate(0 6) scale(1)" >
+<path d="M0 0l-76 -38v-16l76 38Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l76 -38v-16l-76 38Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -16l-76 -38l76 -38l76 38Z" fill="#b6abff" stroke="none" stroke-width="0" />
+</g>
+<path d="M12 -8l6-3" fill="none" stroke="#ccfff2" stroke-width="3" />
+<path d="M24 -14l6-3" fill="none" stroke="#ccfff2" stroke-width="3" />
+<path d="M36 -20l6-3" fill="none" stroke="#ccfff2" stroke-width="3" />
+<path d="M48 -26l6-3" fill="none" stroke="#ccfff2" stroke-width="3" />
+<g transform="translate(0 -20) scale(1)" >
+<path d="M0 0l-76 -38v-16l76 38Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l76 -38v-16l-76 38Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -16l-76 -38l76 -38l76 38Z" fill="#9683ff" stroke="none" stroke-width="0" />
+</g>
+<path d="M12 -34l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<path d="M24 -40l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<path d="M36 -46l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<path d="M48 -52l6-3" fill="none" stroke="#fff" stroke-width="3" />
+<g transform="translate(0 -84) scale(1)" >
+<path d="M-52-12L0-36L52-12L0 12Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M-52-20L0-44L52-20L0 4Z" fill="#fdfcff" stroke="none" stroke-width="0" />
+<path d="M-32-20L0-34M-20-14L12-28M-8-8L12-17" fill="none" stroke="#7358df" stroke-width="3" />
+</g>
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >지식 허브</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >안내 · 결정 기록</text>
+</g>
+<g transform="translate(1280 244) scale(1)" >
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<g transform="translate(-24 -30) scale(1)" >
+<g transform="translate(0 40) scale(1)" >
+<path d="M0 0l-16 -8v-72l16 8Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l76 -38v-72l-76 38Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -72l-16 -8l76 -38l16 8Z" fill="#b6abff" stroke="none" stroke-width="0" />
+</g>
+<path d="M-12-24l8 4M-12-16l8 4" fill="none" stroke="#fff" stroke-width="3" />
+<ellipse cx="-8" cy="18" rx="3" ry="4" fill="#fff" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(0 -18) scale(1)" >
+<g transform="translate(0 40) scale(1)" >
+<path d="M0 0l-16 -8v-72l16 8Z" fill="#37c4ac" stroke="none" stroke-width="0" />
+<path d="M0 0l76 -38v-72l-76 38Z" fill="#137c80" stroke="none" stroke-width="0" />
+<path d="M0 -72l-16 -8l76 -38l16 8Z" fill="#ccfff2" stroke="none" stroke-width="0" />
+</g>
+<path d="M-12-24l8 4M-12-16l8 4" fill="none" stroke="#fff" stroke-width="3" />
+<ellipse cx="-8" cy="18" rx="3" ry="4" fill="#fff" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(24 -6) scale(1)" >
+<g transform="translate(0 40) scale(1)" >
+<path d="M0 0l-16 -8v-72l16 8Z" fill="#ff9358" stroke="none" stroke-width="0" />
+<path d="M0 0l76 -38v-72l-76 38Z" fill="#b94417" stroke="none" stroke-width="0" />
+<path d="M0 -72l-16 -8l76 -38l16 8Z" fill="#ffd7ab" stroke="none" stroke-width="0" />
+</g>
+<path d="M-12-24l8 4M-12-16l8 4" fill="none" stroke="#fff" stroke-width="3" />
+<ellipse cx="-8" cy="18" rx="3" ry="4" fill="#fff" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(68 16) scale(1)" >
+<path d="M0 0l-76 -38v-54l76 38Z" fill="#ff9358" stroke="none" stroke-width="0" />
+<path d="M0 0l12 -6v-54l-12 6Z" fill="#b94417" stroke="none" stroke-width="0" />
+<path d="M0 -54l-76 -38l12 -6l76 38Z" fill="#ffd7ab" stroke="none" stroke-width="0" />
+</g>
+<path d="M12-52l24 12" fill="none" stroke="#fff" stroke-width="5" />
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >프로젝트 원본</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >문서 · 코드 · 데이터</text>
+</g>
+<g transform="translate(404 652) scale(1)" >
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<g transform="translate(0 -12) scale(1)" >
+<path d="M-60-24V0a60 28 0 0 0 120 0v-24Z" fill="url(#cmetal)" stroke="none" stroke-width="0" />
+<ellipse cx="0" cy="-24" rx="60" ry="28" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="24" cy="14" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="36" cy="10" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="46" cy="6" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(0 -44) scale(1)" >
+<path d="M-60-24V0a60 28 0 0 0 120 0v-24Z" fill="url(#cmetal)" stroke="none" stroke-width="0" />
+<ellipse cx="0" cy="-24" rx="60" ry="28" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="24" cy="14" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="36" cy="10" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="46" cy="6" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+</g>
+<g transform="translate(0 -76) scale(1)" >
+<path d="M-60-24V0a60 28 0 0 0 120 0v-24Z" fill="url(#cmetal)" stroke="none" stroke-width="0" />
+<ellipse cx="0" cy="-24" rx="60" ry="28" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="24" cy="14" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="36" cy="10" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+<ellipse cx="46" cy="6" rx="3" ry="3" fill="#ccfff2" stroke="none" stroke-width="2" />
+</g>
+<ellipse cx="0" cy="-100" rx="36" ry="16" fill="#91ead8" stroke="none" stroke-width="2" />
+<ellipse cx="0" cy="-100" rx="18" ry="8" fill="#ccfff2" stroke="none" stroke-width="2" />
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >로컬 세션 기록</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >작업 경로별 분류 · 검색</text>
+</g>
+<g transform="translate(752 652) scale(1)" >
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<g transform="translate(0 28) scale(1)" >
+<path d="M0 0l-24 -12v-32l24 12Z" fill="#37c4ac" stroke="none" stroke-width="0" />
+<path d="M0 0l24 -12v-32l-24 12Z" fill="#137c80" stroke="none" stroke-width="0" />
+<path d="M0 -32l-24 -12l24 -12l24 12Z" fill="#ccfff2" stroke="none" stroke-width="0" />
+</g>
+<path d="M-64-80L0-48V-8L-24-20Z" fill="#37c4ac" stroke="none" stroke-width="0" />
+<path d="M64-80L0-48V-8L24-20Z" fill="#137c80" stroke="none" stroke-width="0" />
+<g transform="translate(0 -48) scale(1)" >
+<path d="M0 0l-64 -32v-12l64 32Z" fill="#37c4ac" stroke="none" stroke-width="0" />
+<path d="M0 0l64 -32v-12l-64 32Z" fill="#137c80" stroke="none" stroke-width="0" />
+<path d="M0 -12l-64 -32l64 -32l64 32Z" fill="#ccfff2" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 -68) scale(1)" >
+<path d="M0 0l-36 -18v-6l36 18Z" fill="#37c4ac" stroke="none" stroke-width="0" />
+<path d="M0 0l36 -18v-6l-36 18Z" fill="#137c80" stroke="none" stroke-width="0" />
+<path d="M0 -6l-36 -18l36 -18l36 18Z" fill="#69dfc4" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(-12 -104) scale(1)" >
+<path d="M0 0l-16 -8v-16l16 8Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l16 -8v-16l-16 8Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -16l-16 -8l16 -8l16 8Z" fill="#b6abff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(28 -92) scale(1)" >
+<path d="M0 0l-12 -6v-12l12 6Z" fill="#ff9358" stroke="none" stroke-width="0" />
+<path d="M0 0l12 -6v-12l-12 6Z" fill="#b94417" stroke="none" stroke-width="0" />
+<path d="M0 -12l-12 -6l12 -6l12 6Z" fill="#ffd7ab" stroke="none" stroke-width="0" />
+</g>
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >큐레이터</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >변경 제안 · 자동 검증</text>
+</g>
+<g transform="translate(1044 476) scale(1)" >
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="-20" cy="-8" rx="44" ry="20" fill="#ffd7ab" stroke="none" stroke-width="2" />
+<path d="M-56-16v-16a36 32 0 0 1 72 0v16a36 16 0 0 1-72 0" fill="url(#cuser)" stroke="none" stroke-width="0" />
+<ellipse cx="-20" cy="-84" rx="26" ry="28" fill="url(#chead)" stroke="none" stroke-width="2" />
+<g transform="translate(28 -16) scale(1)" >
+<g transform="skewY(-25)"><ellipse cx="6" cy="4" rx="34" ry="34" fill="#b94417" stroke="none" stroke-width="2" />
+<ellipse cx="0" cy="0" rx="34" ry="34" fill="#ff9358" stroke="none" stroke-width="2" />
+<path d="M-16-4l12 14 20-22" fill="none" stroke="#fff" stroke-width="7" />
+</g></g>
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >사람의 검토</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >승인한 변경만 반영</text>
+</g>
+<g transform="translate(1392 652) scale(1)" >
+<g transform="translate(0 0) scale(1)" >
+<g transform="translate(0 76) scale(1)" >
+<path d="M0 0l-112 -56v-12l112 56Z" fill="#bec4ee" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-12l-112 56Z" fill="#a3addd" stroke="none" stroke-width="0" />
+<path d="M0 -12l-112 -56l112 -56l112 56Z" fill="#e1e2ff" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 60) scale(1)" >
+<path d="M0 0l-112 -56v-16l112 56Z" fill="#dadcf9" stroke="none" stroke-width="0" />
+<path d="M0 0l112 -56v-16l-112 56Z" fill="#b7bff0" stroke="none" stroke-width="0" />
+<path d="M0 -16l-112 -56l112 -56l112 56Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="60" cy="22" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="70" cy="17" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<ellipse cx="80" cy="12" rx="2.8" ry="3" fill="#fafaff" stroke="none" stroke-width="2" />
+<g transform="translate(-32 -4) scale(1)" >
+<g transform="translate(0 4) scale(1)" >
+<path d="M0 0l-14 -7v-12l14 7Z" fill="#ff9358" stroke="none" stroke-width="0" />
+<path d="M0 0l74 -37v-12l-74 37Z" fill="#b94417" stroke="none" stroke-width="0" />
+<path d="M0 -12l-14 -7l74 -37l14 7Z" fill="#ffd7ab" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(24 -12) scale(1)" >
+<path d="M0 0l-20 -10v-22l20 10Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l20 -10v-22l-20 10Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -22l-20 -10l20 -10l20 10Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+</g>
+<g transform="translate(4 14) scale(1)" >
+<g transform="translate(0 4) scale(1)" >
+<path d="M0 0l-14 -7v-12l14 7Z" fill="#ff9358" stroke="none" stroke-width="0" />
+<path d="M0 0l74 -37v-12l-74 37Z" fill="#b94417" stroke="none" stroke-width="0" />
+<path d="M0 -12l-14 -7l74 -37l14 7Z" fill="#ffd7ab" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(40 -20) scale(1)" >
+<path d="M0 0l-20 -10v-22l20 10Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l20 -10v-22l-20 10Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -22l-20 -10l20 -10l20 10Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+</g>
+<g transform="translate(40 32) scale(1)" >
+<g transform="translate(0 4) scale(1)" >
+<path d="M0 0l-14 -7v-12l14 7Z" fill="#ff9358" stroke="none" stroke-width="0" />
+<path d="M0 0l74 -37v-12l-74 37Z" fill="#b94417" stroke="none" stroke-width="0" />
+<path d="M0 -12l-14 -7l74 -37l14 7Z" fill="#ffd7ab" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(24 -12) scale(1)" >
+<path d="M0 0l-20 -10v-22l20 10Z" fill="#7358df" stroke="none" stroke-width="0" />
+<path d="M0 0l20 -10v-22l-20 10Z" fill="#3e3296" stroke="none" stroke-width="0" />
+<path d="M0 -22l-20 -10l20 -10l20 10Z" fill="#fff" stroke="none" stroke-width="0" />
+</g>
+</g>
+</g>
+<text x="0" y="112" fill="#222850" font-size="30" font-weight="750" text-anchor="middle" letter-spacing="-0.8" >전역 지침 · 스킬</text>
+<text x="0" y="144" fill="#4c5984" font-size="22" font-weight="550" text-anchor="middle" letter-spacing="-0.8" >공통 작업 규칙</text>
+</g>
+</svg>
+<figcaption><strong>C · 아이소메트릭</strong>로컬 기록과 프로젝트 원본의 위치를 확인하고, 승인 후 갈라지는 두 경로를 따라가 보세요.</figcaption>
+</figure>
+</div>
+</fieldset>
+</main>
+</body>
+</html>
