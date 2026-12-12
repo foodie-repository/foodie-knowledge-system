@@ -1,3 +1,4 @@
+import { buildMotion } from './build-motion.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +19,8 @@ for (const file of fs.readdirSync(svgSrcDir)) {
   fs.copyFileSync(path.join(svgSrcDir, file), path.join(svgDistDir, file));
 }
 fs.copyFileSync(path.join(repoRoot, 'site', 'styles.css'), path.join(distDir, 'styles.css'));
+
+buildMotion(repoRoot, distDir);
 
 /* Build dist/index.html */
 let indexHtml = fs.readFileSync(path.join(repoRoot, 'site', 'index.html'), 'utf8');

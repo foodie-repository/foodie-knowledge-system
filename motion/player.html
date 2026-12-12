@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>왜 28일이었을까? · Foodie Knowledge System</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0b1528;color:#f5f4ec;font:16px/1.55 Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{width:min(1200px,96vw, calc((100svh - 150px)*1.778));min-width:min(96vw,650px);margin:auto;padding-bottom:32px}
+header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;padding:14px 0;color:#bed0ea;font-size:14px}
+h1{font-size:19px;margin:0;color:#fff}button,select{cursor:pointer;font:inherit;color:#f5f4ec;border:1px solid #56708f;border-radius:7px;padding:7px 12px;background:#172842;min-height:40px}
+button[aria-pressed=true],button:hover,button:focus-visible{color:#88f6da;border-color:#88f6da}
+#play{background:#ffbe36;color:#101e39;font-weight:bold;border-color:transparent;min-width:92px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;cursor:pointer}
+#track{display:block;margin:6px 0;width:100%;height:22px;accent-color:#ffbe36;cursor:pointer}
+#time{font:14px Menlo,monospace;color:#eff3fc;margin-right:auto}
+#screen:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#080e18;padding:8px}
+#screen:fullscreen canvas{max-height:calc(100% - 130px);object-fit:contain}
+details{margin:18px 0;color:#cad9ed;border-top:1px solid #374863;padding-top:14px}
+summary{cursor:pointer}#notes button{padding:3px 9px;min-height:32px;margin-right:8px;color:#ffcd5d}
+p{margin:12px 0}footer{color:#aabfd8;font-size:14px}#error{color:#ffdb9d}
+@media(max-width:670px){header,nav{gap:6px}header{padding:12px 0}button,select{font-size:14px;padding:6px 8px}#play{min-width:74px}#time{font-size:12px}h1{font-size:16px}#chapter{order:8;max-width:100%}}
+</style>
+<main>
+  <header><h1>왜 28일이었을까?</h1><span>Foodie Knowledge System</span></header>
+  <section id="screen" aria-label="한국어 내레이션이 있는 모션그래픽">
+    <canvas width="1920" height="1080" aria-label="월간 보고서의 마감일로 살펴보는 개인 지식 베이스"></canvas>
+    <audio id="voice" preload="auto" src="data:audio/mp4;base64,VOICE_DATA"></audio>
+    <input id="track" type="range" min="0" max="1" step="0.01" value="0" aria-label="재생 위치">
+    <nav aria-label="영상 재생">
+      <button id="play">▶ 재생</button><span id="time"></span>
+      <select id="chapter" aria-label="장면 이동"></select>
+      <button id="cc" aria-pressed="true">자막</button>
+      <button id="mute" aria-pressed="false">음소거</button>
+      <button id="full">전체 화면</button>
+    </nav>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <details><summary>내레이션 대본과 장면별 이동</summary><div id="notes"></div></details>
+  <footer>가상의 보고서 사례를 사용했습니다. 한국어 내레이션은 Supertonic 3의 기본 음성으로 합성했습니다.</footer>
+</main>
+<script>/*TIMELINE*/
+</script>
+<script>/*GRAPHICS*/
+/*DATA*/
+const el = id => document.getElementById(id);
+const canvas = document.querySelector('canvas');
+const film = createFilm(canvas,story,timing);
+const voice=el('voice'), track=el('track'), play=el('play'), chapter=el('chapter');
+const end=film.frames/30;
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let captions=true, request=0;
+function paint(t=voice.currentTime) {
+  const f=Math.min(film.frames-1,Math.round(30*t));
+  const {index}=film.draw(f,captions);
+  track.value=t;
+  chapter.selectedIndex=index;
+  el('time').textContent=clock(t)+' / '+clock(end);
+  track.setAttribute('aria-valuetext',clock(t));
+}
+function tick(){
+  paint(); if(!voice.paused) request=requestAnimationFrame(tick);
+}
+function seek(t){
+  voice.currentTime=Math.min(end,Math.max(0,t));
+  paint(voice.currentTime);
+}
+function warning(){
+  el('error').hidden=false;
+  el('error').textContent='이 브라우저에서 음성을 열 수 없습니다. AAC를 지원하는 브라우저에서 다시 열어 주세요.';
+}
+async function toggle() {
+  if(!voice.paused){voice.pause();return;}
+  if(voice.ended||voice.currentTime>=end-.03) seek(0);
+  try{await voice.play();}catch(e){if(e.name!=='AbortError')warning();}
+}
+film.chapters.forEach(({at,label},i)=>{
+  chapter.add(new Option((i+1)+' · '+label,at));
+  const p=document.createElement('p'),go=document.createElement('button');
+  go.textContent=clock(at)+'  '+label;
+  go.onclick=()=>seek(at+.45);
+  p.append(go,document.createTextNode(story[i].slice(1).join(' ')));
+  el('notes').append(p);
+});
+chapter.onchange=()=>seek(Number(chapter.value)+.45);
+track.max=end;track.oninput=()=>seek(Number(track.value));
+play.onclick=canvas.onclick=toggle;
+voice.onplay=()=>{play.textContent='Ⅱ 일시정지';cancelAnimationFrame(request);tick();};
+voice.onpause=()=>{cancelAnimationFrame(request);play.textContent='▶ 재생';paint();};
+voice.onended=()=>{play.textContent='↻ 다시';paint(end);};
+voice.onseeked=()=>paint();
+voice.onerror=warning;
+el('cc').onclick=()=>{captions=!captions;el('cc').setAttribute('aria-pressed',String(captions));paint();};
+el('mute').onclick=()=>{voice.muted=!voice.muted;el('mute').setAttribute('aria-pressed',String(voice.muted));};
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('screen').requestFullscreen();
+document.onfullscreenchange=()=>{el('full').textContent=document.fullscreenElement?'화면 축소':'전체 화면';};
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('button,input,select,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key===' '){e.preventDefault();toggle();}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(voice.currentTime+(e.key==='ArrowLeft'?-5:5));}
+});
+paint(0);
+film.draw(81,false);
+</script>
+</html>

@@ -12,10 +12,12 @@
     "check:privacy": "node scripts/check-privacy.mjs",
     "build": "npm run build:diagrams && npm run build:slides:html && npm run build:slides:pdf && npm run build:site && npm run check:privacy",
     "build:ci": "npm run build:diagrams && marp slides/deck.md --theme-set slides/theme.css --html -o output/pages/slides.html && node scripts/build-site.mjs --pages && npm run check:privacy",
+    "render:motion": "python3 -B scripts/render-motion.py",
     "verify:render": "python3 -B scripts/verify-render.py"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.5.1",
+    "gsap": "3.15.1",
     "marked": "^15.0.0",
     "pele": "^1.13.0"
   }

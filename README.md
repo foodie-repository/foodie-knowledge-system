@@ -10,6 +10,7 @@
 2. [흐름도 여섯 개](diagrams/svg)에서 수집과 저장, 분류, 일일 운영, 승인 절차와 조회 경로를 확인합니다.
 3. [Marp 슬라이드 원고](slides/deck.md)는 강의용 10장으로 구성했습니다. 보고서의 집계 기준을 다른 AI 도구에서 다시 확인하는 예시로 시작합니다.
 4. [단계별 보기 원본](site/interactive.html)은 빌드할 때 SVG가 삽입됩니다. 빌드 결과의 `interactive.html`에서 대화 수집 5장면과 큐레이터 검토 6장면을 재생할 수 있습니다.
+5. [모션그래픽과 한국어 내레이션](#모션그래픽과-한국어-내레이션)에서는 지난달의 예외를 이번 달에도 적용할지 판단하는 과정을 살펴봅니다.
 
 ## 빌드와 검증
 
@@ -32,6 +33,30 @@ npm run build
 
 두 빌드 모두 [Mermaid 원본](diagrams/src)을 [Pele](https://pele.run/)로 렌더링합니다. 문서와 슬라이드는 같은 SVG를 사용하며, 단계별 보기는 SVG의 노드와 연결선을 강조합니다. 그림을 수정할 때는 생성된 SVG 대신 Mermaid 파일을 편집하고, 노드 ID가 바뀌면 해당 장면의 강조 대상도 갱신합니다.
 
+### 모션그래픽과 한국어 내레이션
+
+「왜 28일이었을까?」는 가상의 월간 보고서를 예로 들어 대화 수집, 프로젝트 분류, 원본 조회와 규칙 승인을 아홉 장면으로 보여 줍니다. 위 빌드를 마친 뒤 `dist/motion.html` 또는 `output/pages/motion.html`을 브라우저에서 열고 재생을 누르세요. 음성과 그림이 한 파일에 들어 있어 오프라인에서도 볼 수 있습니다. 장면 목록 또는 대본의 시간 버튼으로 이동하고, 자막과 음소거를 각각 켜고 끌 수 있습니다. 브라우저가 AAC를 재생할 수 있어야 합니다.
+
+[장면 연출](motion/film.js)은 GSAP과 Canvas를 사용하고, [웹 플레이어](motion/player.html)는 음성의 재생 위치에 맞춰 그림과 자막을 표시합니다. 한글 글꼴은 기기에 설치된 Pretendard 또는 시스템 글꼴을 사용합니다. 강의 화면에서 글꼴을 고정하려면 아래 MP4를 사용하세요.
+
+```sh
+npm run render:motion
+```
+
+로컬 빌드 후 Python 3, Playwright, FFmpeg와 ffprobe가 설치된 환경에서 실행합니다. macOS에서는 앞서 설명한 보호 실행 파일을 사용합니다. 결과는 `dist/knowledge-system.mp4`입니다. 1920×1080, 초당 30프레임의 H.264 영상에 한국어 음성과 화면 자막이 들어갑니다. MP4는 Git과 Pages 배포 대상에서 제외합니다.
+
+[대본](motion/script.json)을 바꾸면 [음성](motion/voice.m4a)과 [프레임별 타이밍](motion/timing.json)을 함께 갱신해야 합니다. 다음 명령은 모델을 내려받고 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)의 기본 음성 F2로 한국어 내레이션을 로컬에서 합성합니다. 일반 웹 빌드와 MP4 출력에서는 기존 음성을 사용하므로 다시 합성할 필요가 없습니다.
+
+```sh
+uv run --no-project --python 3.11 --with supertonic==1.3.1 python scripts/voice.py
+npm run build
+npm run build:ci
+npm run render:motion
+npm run verify:render
+```
+
+합성 후에는 날짜와 용어의 발음, 문장별 자막과 동작이 맞는지 확인합니다. 장면이나 문장 수를 바꾸면 연출 코드에서 해당 장면이 참조하는 타이밍도 확인합니다.
+
 ### 화면 검사
 
 두 빌드를 마친 뒤 Python 3과 Playwright가 설치된 환경에서 실행합니다. macOS에서는 PDF와 같은 보호 실행 파일을 사용합니다. 다른 운영체제에서는 Playwright용 Chromium이 필요합니다.
@@ -40,7 +65,7 @@ npm run build
 npm run verify:render
 ```
 
-데스크톱에서는 로컬 파일을, 모바일 화면 크기에서는 Pages의 프로젝트 하위 경로를 모의로 열어 확인합니다. 이미지 누락, 깨진 링크, 콘솔 오류, 장면 전환과 키보드 조작, 자동 재생, 동작 줄이기 설정 등을 검사합니다. 검토용 화면은 `output/playwright/`에 저장합니다.
+데스크톱에서는 로컬 파일을, 모바일 화면 크기에서는 Pages의 프로젝트 하위 경로를 모의로 열어 확인합니다. 이미지 누락, 깨진 링크, 콘솔 오류, 장면 전환과 키보드 조작, 자동 재생, 동작 줄이기 설정 등을 검사합니다. 모션그래픽은 음성 재생, 장면 이동, 자막, 음소거, 종료와 다시 재생까지 확인합니다. 검토용 화면은 `output/playwright/`에 저장합니다.
 
 ### 공개 전 확인
 

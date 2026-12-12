@@ -87,6 +87,39 @@ def check_walkthrough(page, mobile):
         require(stage.locator('.flow-packet').count() == 0, 'Motion reduction')
 
 
+def check_motion(page, width):
+    page.wait_for_function("typeof film !== 'undefined' && voice.readyState >= 2")
+    require(page.evaluate('voice.paused && Math.abs(voice.duration-film.frames/30) <= 1/30'),
+            'Voice and animation must share one clock')
+    require(page.locator('#notes button').count() == 9, 'Chapter transcript')
+    require(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Movie overflow')
+    page.screenshot(path=SHOTS / f'motion-{width}.png', full_page=True)
+    page.click('#play')
+    page.wait_for_function('voice.currentTime > 1.2 && Number(track.value) > 1')
+    page.click('#play')
+    require(page.evaluate('voice.paused && !voice.muted'), 'Audio pause')
+    page.click('#mute')
+    require(page.evaluate('voice.muted'), 'Mute')
+    page.click('#mute')
+    for i in [8, 1, 4, 2, 6, 0, 5, 7, 3]:
+        page.select_option('#chapter', index=i)
+        page.wait_for_function("i=>!voice.seeking && chapter.selectedIndex===i && "
+                               "Math.abs(voice.currentTime-film.chapters[i].at-.45)<.05", arg=i)
+    page.click('#cc')
+    require(page.get_attribute('#cc', 'aria-pressed') == 'false', 'Captions off')
+    page.click('#cc')
+    page.click('summary')
+    page.locator('#notes button').last.click()
+    require(page.evaluate('chapter.selectedIndex === 8 && captions'), 'Transcript seek')
+    page.evaluate('seek(end-.65)')
+    page.click('#play')
+    page.wait_for_function('voice.ended')
+    page.click('#play')
+    page.wait_for_function('!voice.paused && voice.currentTime < 2 && chapter.selectedIndex === 0')
+    page.click('#play')
+    print(f'motion {width} OK, sound controls, captions, seeking, end and replay')
+
+
 def verify(browser, mobile):
     errors = []
     width = 390 if mobile else 1440
@@ -135,6 +168,8 @@ def verify(browser, mobile):
                 page.click('#theme-toggle')
             check_page(page, root)
             print(f'{stem} {width} OK')
+        page.goto(base + 'motion.html')
+        check_motion(page, width)
         page.goto(base + 'slides.html')
         check_images(page)
         require(page.locator('section').count() == 10, 'Expected ten slides')
