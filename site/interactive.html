@@ -380,8 +380,8 @@
           const selected = t.dataset.flow === key;
           t.setAttribute('aria-selected', String(selected));
           t.tabIndex = selected ? 0 : -1;
+          if (selected) panel.setAttribute('aria-labelledby', t.id);
         });
-        panel.setAttribute('aria-labelledby', FLOWS[key].tabId);
         document.getElementById('svg-stage-pipeline').hidden = key !== 'pipeline';
         document.getElementById('svg-stage-curator').hidden = key !== 'curator';
         renderStep();

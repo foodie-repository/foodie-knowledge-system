@@ -42,6 +42,8 @@ def check_page(page, root):
 def check_walkthrough(page, mobile):
     for key, packets in [('pipeline', [0, 2, 1, 2, 2]), ('curator', [0, 1, 1, 2, 3, 2])]:
         page.click(f'#tab-{key}')
+        require(page.get_attribute('#walkthrough-panel', 'aria-labelledby') == f'tab-{key}',
+                f'Panel label does not match the selected tab: {key}')
         stage = page.locator(f'#svg-stage-{key}')
         require(stage.is_visible() and page.locator('.svg-stage:visible').count() == 1, key)
         page.click('#btn-next')
