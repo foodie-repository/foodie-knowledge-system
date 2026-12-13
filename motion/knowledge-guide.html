@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>개인 지식 베이스는 어떻게 작동할까? · Foodie Knowledge System</title>
+<title>AI와 함께 일하는 사람을 위한 개인 지식 베이스 · Foodie Knowledge System</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#222724;color:#f9f7f1;font:16px Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
@@ -11,6 +11,7 @@ main{max-width:1600px;margin:auto;padding:20px 3% 42px}
 header,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header{justify-content:space-between;margin-bottom:16px}
 h1{font-size:clamp(19px,2vw,27px);letter-spacing:-.03em;margin:0}
+header small{display:block;margin-top:5px;color:#d8ded8;font-size:15px}
 header span{color:#a9d6c9;font-size:14px}
 canvas{display:block;width:100%;height:auto;cursor:pointer}
 .bar{padding:12px 0 18px}
@@ -44,7 +45,7 @@ summary{cursor:pointer}
 </head>
 <body>
 <main>
-<header><h1>개인 지식 베이스는 어떻게 작동할까?</h1><span></span></header>
+<header><div><h1>AI와 함께 일하는 사람을 위한 개인 지식 베이스</h1><small>지식의 축적부터 검색, 검증, 재사용까지</small></div><span></span></header>
 <section id="stage" aria-label="영상">
 <canvas width="1920" height="1080" aria-label="프로젝트 원본, 지식 허브, 로컬 기록의 관계를 설명하는 영상입니다. 아래에 전체 해설이 있습니다."></canvas>
 <audio></audio>
@@ -69,8 +70,21 @@ const canvas=document.querySelector('canvas');
 const ctx=canvas.getContext('2d',{alpha:false});
 const player=document.querySelector('audio');
 const chapters=[
+  ['흩어진 기록','지난달에 찾은 답은 어디에 있을까?',
+    'AI와 함께 일하다 보면, 하루에도 여러 도구를 오가며 수많은 결정을 내립니다.',
+    '한 도구에서 데이터를 분석하고, 다른 도구에서 코드를 고치고 보고서를 씁니다.',
+    '한 달 뒤에 같은 문제가 생겼습니다. 그때 찾은 해결 방법이 어디에 있었죠?',
+    '대화를 찾아도 왜 그렇게 결정했는지, 지금도 같은 방법을 써도 될지 알기 어렵습니다.'],
+  ['기록의 한계','기록을 다 저장해 두면 충분할까?',
+    '지난달 대화에는 월요일이 마감이라고 적혀 있는데, 지금 문서에는 금요일이라고 돼 있네요.',
+    '지난달에만 허용한 예외를 새 기준으로 받아들이면, 이번 달에도 마감을 놓칠 수 있습니다.'],
+  ['설계 원칙','다시 쓰려면 무엇을 구분해야 할까?',
+    '지금 따라야 할 기준은 프로젝트의 원본 문서에서 확인합니다.',
+    '왜 그런 결정을 내렸는지는 당시의 기록에서 찾아봅니다.',
+    '다른 프로젝트에도 쓸 만한 방법은 근거와 적용 조건을 검토해 공통 지식으로 남깁니다.',
+    '이렇게 원본과 기록, 검토한 지식을 연결해 다시 쓸 수 있게 만든 것이 개인 지식 베이스입니다.'],
   ['전체 구조','개인 지식 베이스의 구조',
-    '지난달에 쓰던 AI 도구를 바꿨습니다. 새 도구는 어디서 작업 기준을 찾을까요?',
+    '그럼 이 구조가 어떻게 작동하는지, 새 AI 도구로 작업을 이어 가며 살펴보겠습니다.',
     '파란 점선을 따라가 보세요. 허브가 안내한 프로젝트 문서에 현재 기준이 있습니다.',
     '청록색 화살표를 따라 대화가 저장됩니다. 이 기록으로 당시의 결정을 이해할 수 있습니다.'],
   ['저장 위치','원본을 복사하지 않고 어떻게 찾을까?',
@@ -119,9 +133,14 @@ const chapters=[
   ['핵심 정리','대화가 저장되면 규칙도 바뀔까?',
     '월요일에 마감했던 대화가 저장됐습니다. 다른 도구도 이제 월요일을 기준으로 삼을까요?',
     '기준은 그대로입니다. 규칙을 바꾸려면 근거를 검토하고 사람이 승인해야 합니다.',
-    '현재 기준은 원본에서, 결정의 배경은 기록에서 찾습니다. 무엇을 바꿀지는 사람이 정합니다.']
+    '현재 기준은 원본에서, 결정의 배경은 기록에서 찾습니다. 무엇을 바꿀지는 사람이 정합니다.'],
+  ['다시 쓰는 지식','AI 도구를 바꾸면 무엇이 달라질까?',
+    '이제 도구를 바꿔도 같은 원본을 찾아, 이번 달 마감이 금요일임을 확인할 수 있습니다.',
+    '오랜만에 작업을 다시 시작할 때도, 지난달에만 예외를 둔 이유를 찾아볼 수 있습니다.',
+    '한 프로젝트에서 검토한 방법은 적용 조건이 맞는 다른 프로젝트에서도 쓸 수 있습니다.',
+    'AI 도구는 바뀌어도, 지식은 이어집니다.']
 ];
-const durations=[[7, 7, 7], [7, 7, 7], [7, 7, 7], [7, 7, 7], [7, 7, 10], [6, 6, 7, 7, 8, 8], [7, 7, 7], [7, 7, 10], [8, 8, 8], [8, 8, 8], [8, 7, 9], [8, 7, 9]];
+const durations=[[8, 6, 6, 7], [8, 7], [6, 6, 7, 8], [8, 7, 9], [7, 7, 7], [7, 7, 7], [7, 7, 7], [7, 7, 10], [6, 6, 7, 7, 8, 8], [7, 7, 7], [7, 7, 10], [8, 8, 8], [8, 8, 8], [8, 7, 9], [8, 7, 9], [8, 7, 7, 8]];
 const starts=[0];
 const cues=durations.map((lengths,i)=>{
   const times=[];
@@ -806,7 +825,160 @@ function lookup(){
 }
 
 
-const scenes=[()=>overview(false),sources,collection,classify,revisions,search,daily,proposal,verify,approvals,lookup,()=>overview(true)];
+
+function workbench(resolved){
+  const spread=resolved?0:ease(local,5,2.4);
+  const search=resolved?0:ease(local,11.8,1);
+  const y=498-45*spread;
+  const tools=['ChatGPT','Claude','Codex','Gemini'];
+  const tasks=['데이터 분석','보고서 초안','코드 수정','자료 조사'];
+  const colors=[teal,orange,blue,'#6b5635'];
+  tools.forEach((name,i)=>{
+    const side=i<2?-1:1, row=i%2;
+    const x=800+side*(405+126*spread),ty=402+204*row-48*spread;
+    const path=[[800+side*143,y-44+row*35],[800+side*239,ty],[x-side*120,ty]];
+    const progress=resolved?1:.72+.28*ease(local,i*.24,1.05);
+    const c=resolved?teal:colors[i];
+    group(0,0,1,progress,()=>{
+      ctx.setLineDash([8,9]);
+      line(path,search?'#b4afa5':c,2.7);
+      ctx.setLineDash([]);
+      const cycle=(local*.45+i*.3)%1;
+      const [px,py]=trace(path,cycle).at(-1);
+      if(search<.1)oval(px,py,6,6,c);
+      const lift=Math.sin(clock*1.6+i)*4;
+      group(x,ty+lift,1,1,()=>{
+        shadow(5,46,148,29,.14);
+        rect(-124,-33,248,82,16,'#bdb7a8');
+        rect(-124,-39,248,82,16,'#fffef9');
+        rect(-122,-25,6,54,3,c);
+        text(name,0,12,31,760,c);
+        if(resolved)dot(106,-28,teal);
+        if(spread)group(0,36+38*spread,1,spread,()=>label(tasks[i],0,8,muted,25));
+      });
+    });
+    if(spread){
+      const k=ease(local,5.6+.69*i,1.65);
+      const dx=mix(800,x-side*202,k),dy=mix(y-25,ty,k)-89*Math.sin(k*Math.PI);
+      group(dx,dy,.62,k,()=>{
+        ctx.rotate(side*(.12+.09*Math.sin(clock+i)));
+        sheet(0,0,1,c);
+      });
+    }
+  });
+  group(800,y,1.53-.16*spread,1,()=>{
+    plinth(clock,resolved,6);
+    group(0,-6+Math.sin(clock*1.7)*3,1,1,()=>resolved?library(clock):terminal(clock));
+  });
+  if(resolved)return;
+  group(0,0,1,1-search,()=>pill('내 프로젝트',800,y+159));
+  group(0,0,1,search,()=>{
+    const q=ease(local,17.55,.85);
+    const px=mix(470,1130,ease(local,12,4.5))-660*ease(local,17,4.9);
+    lens(px,405+88*Math.cos((local-12)*1.27),1.12);
+    pill('한 달 뒤',800,600,orange,'#f5dfcb');
+    group(0,0,1,1-q,()=>text('그때 찾은 답이 어디에 있었지?',800,709,40,760));
+    group(0,0,1,q,()=>text('왜 그렇게 결정했을까?    지금도 유효할까?',800,709,38,760));
+  });
+}
+function opening(){
+  const k=ease(local,4.85,1.1);
+  group(0,-30*k,1,1-k,()=>{
+    text(document.querySelector('h1').textContent,800,158,60,800);
+    label(document.querySelector('header small').textContent,800,222,teal,32);
+  });
+  group(0,20*(1-k),1,k,()=>{
+    text(step===1?'작업은 하나인데 기록은 여러 곳에 남습니다':chapters[0][1],800,168,48,800);
+  });
+  workbench(false);
+}
+function deadlines(){
+  const reveal=ease(local,6,.95);
+  [0,1].forEach(i=>{
+    const c=i?blue:orange,x=i?1152:448,k=ease(local,i?2.15:.1,1.1);
+    group(x,422+52*(1-k),.95+.05*k,k,()=>{
+      ctx.rotate((i?1:-1)*.036*(1-reveal));
+      card(-228,-180,456,360);
+      rect(-228,-180,456,94,18,c);rect(-228,-123,456,37,0,c);
+      for(const xx of [-151,151]){
+        oval(xx,-161,11,10,'#262d30');
+        rect(xx-6,-198,12,41,6,'#b6b6ac');
+      }
+      text(i?'현재 기준 문서':'지난달 대화',0,-116,33,740,paper);
+      text(i?'금요일':'월요일',0,26,74,820,c);
+      line([[-169,59],[169,59]],faint,2);
+      label(i?'보고서 제출일':'마감 연장 기록',0,122);
+      group(0,216,1,reveal,()=>{
+        pill(i?'이번 달 적용':'지난달 한 번만',0,0,c,i?'#dce7f0':'#f5dfcb',27);
+      });
+    });
+  });
+  appear(3.4,()=>{
+    oval(800,413,56,56,ink);
+    text('≠',800,433,57,720,paper);
+  });
+  appear(7.8,()=>text('지난달의 예외를 이번 달에도 적용해도 될까?',800,736,33,740,orange));
+}
+const roles=[
+  [2,'현재 기준','프로젝트 원본','지금 무엇을 따라야 할까?',blue],
+  [3,'결정의 배경','당시 대화와 결정 기록','그때는 왜 달랐을까?',teal],
+  [5,'재사용할 지식','근거와 적용 조건 검토','다른 곳에도 쓸 수 있을까?',orange]
+];
+function principles(){
+  const join=ease(local,17.7,2.1);
+  roles.forEach(([id,title,source,question,c],i)=>{
+    const x=800+(i-1)*(503-48*join),y=473+92*join;
+    const k=ease(local,i*6,.88);
+    const active=step===i||step===3;
+    if(join){
+      const path=[[x,y-115],[x,360],[800,303]];
+      flow(path,c,18.15+.28*i,1.28,true);
+      packet(path,19.1+i*.39,1.37,[denim,jade,clay][i]);
+    }
+    group(0,0,1,k*(active?1:.66),()=>{
+      group(0,0,1,1-join,()=>pill(question,x,191,c,['#dce7f0','#d7eae3','#f5dfcb'][i]));
+      model(id,x,y,1.31-.32*join,i*6,'');
+      text(title,x,y+137,36,800,c);
+      label(source,x,y+181);
+    });
+  });
+  if(join)group(0,0,1,join,()=>{
+    model(1,800,277,.78,17.95,'');
+    pill('개인 지식 베이스',800,359,ink,'#fffefa',30);
+  });
+}
+function closing(){
+  const wrap=ease(local,16.9,1.45);
+  const focus=Math.min(2,step);
+  const result=['마감은 금요일','자료가 늦어져 한 번만 연장','다른 보고서에도 단위 표시'];
+  const headings=['새 도구에서도 기준 확인','중단했던 작업 재개','검토한 방법의 재사용'];
+  group(0,-40*wrap,1,1-wrap,()=>{
+    const [id,title,source,,c]=roles[focus];
+    model(0,265,434,1.34,-1,'사람과 AI');
+    model(id,800,434,1.34,focus*6,source,title);
+    const path=[[449,391],[625,391]],out=[[970,391],[1094,391]];
+    flow(path,c,focus*6+.35,1,true);
+    flow(out,c,focus*6+1.48,.95);
+    packet(path,focus*6+.7,1.02,[denim,jade,clay][focus]);
+    appear(focus*6+1.94,()=>{
+      card(1118,281,416,240);
+      dot(1326,334,c);
+      text(headings[focus],1326,404,32,750,c);
+      label(result[focus],1326,465,ink,27);
+    });
+    for(let i=0;i<=focus;i++)appear(i*6+3.35,()=>{
+      const x=265+535*i;
+      pill(['현재 기준','결정의 배경','공통 지식'][i],x,702,roles[i][4],['#dce7f0','#d7eae3','#f5dfcb'][i],27);
+    });
+  });
+  group(0,24*(1-wrap),1,wrap,()=>{
+    text('AI 도구는 바뀌어도, 지식은 이어집니다.',800,214,60,810);
+    workbench(true);
+    label('프로젝트 원본   ·   결정 기록   ·   공통 지식',800,737,teal,30);
+  });
+}
+
+const scenes=[opening,deadlines,principles,()=>overview(false),sources,collection,classify,revisions,search,daily,proposal,verify,approvals,lookup,()=>overview(true),closing];
 const backdrop=document.createElement('canvas');
 backdrop.width=canvas.width;backdrop.height=canvas.height;
 /* Keep the paper grain fixed across frames and seeks. */
@@ -843,7 +1015,9 @@ function draw(t){
   ctx.setTransform(1,0,0,1,0,0);
   ctx.drawImage(backdrop,0,0);
   /* Fade the grid as the overview narrows to a single route. */
-  const gridOpacity=chapter===0?1-ease(local,5.5,2):chapter===11?ease(local,10.8,2):0;
+  const gridOpacity=chapter===0 ? .64 : chapter===2?ease(local,18,2):
+    chapter===3?1-ease(local,5.5,2):chapter===14?ease(local,10.8,2):
+    chapter===15?ease(local,17,2)*.64:0;
   if(gridOpacity>0){
     ctx.globalAlpha=gridOpacity;
     ctx.drawImage(grid,0,0);
@@ -851,18 +1025,21 @@ function draw(t){
   }
   ctx.setTransform(1.2,0,0,1.2,0,0);
   ctx.lineCap='round';ctx.lineJoin='round';
-  const fade=(chapter===0?1:ease(local,0,.42))*(chapter===11?1:1-ease(local,end-.48,.48));
+  const fade=(chapter===0?1:ease(local,0,.42))*(chapter===chapters.length-1?1:1-ease(local,end-.48,.48));
   const lift=(1-ease(local,0,.65))*18;
   group(0,0,1,fade,()=>{
     group(0,lift,1,1,()=>{
       for(let i=0;i<3;i++)block(78,63-7*i,17,17,4,...denim);
       text('FOODIE   /   KNOWLEDGE SYSTEM',112,55,19,750,blue,'left');
-      text(info[1],64,120,48,800,ink,'left');
-      text(String(chapter+1).padStart(2,'0')+'   /   12',1530,55,22,690,blue,'right');
+      if(chapter!==0 && (chapter!==15 || local<18)){
+        group(0,0,1,chapter===15?1-ease(local,16.9,1.1):1,()=>text(info[1],64,120,48,800,ink,'left'));
+      }
+      text(String(chapter+1).padStart(2,'0')+'   /   '+chapters.length,1530,55,22,690,blue,'right');
       text(info[0],1530,115,28,710,muted,'right');
     });
 
-    const push=chapter===0||chapter===11?1:.987+.018*ease(local,0,end-1);
+    const push=chapter===2?1-.065*ease(local,20,4):
+      chapter===3?1.08-.08*ease(local,0,3):chapter===14?1:.987+.018*ease(local,0,end-1);
     group(800,464,push,1,()=>{
       ctx.translate(-800,-464);
       scenes[chapter]();
@@ -874,10 +1051,11 @@ function draw(t){
   ctx.font='650 34px '+font;
   const size=Math.min(34,34*1480/ctx.measureText(cap).width);
   group(800,855+8*(1-a),1,a,()=>text(cap,0,0,size,650,paper));
-  for(let j=0;j<12;j++){
-    const x=j*1600/12;
-    rect(x,892,130,8,0,'#535954');
-    rect(x,892,130*clamp((t-starts[j])/(starts[j+1]-starts[j])),8,0,'#9bd6c6');
+  const width=1600/chapters.length;
+  for(let j=0;j<chapters.length;j++){
+    const x=j*width;
+    rect(x,892,width-3,8,0,'#535954');
+    rect(x,892,(width-3)*clamp((t-starts[j])/(starts[j+1]-starts[j])),8,0,'#9bd6c6');
   }
 }
 
@@ -900,7 +1078,7 @@ function score(){
   for(let beat=0;beat<=lastBeat;beat++){
     const at=beat*3,ch=position(at).chapter;
     const [bass,...keys]=chords[beat===lastBeat?7:(beat+2*Math.floor(ch/3))%8];
-    const gain=[1,.85,.74,.9,.82,.69,.79,.88,.68,.94,.83,1][ch];
+    const gain=[.8,.7,.85,1,.85,.74,.9,.82,.69,.79,.88,.68,.94,.83,1,.85][ch];
     note(at,bass,3.54,.088*gain,.12,1.9);
     keys.forEach((key,i)=>note(at+i*.052,key,3.84,.032*gain,.37,1.98,.07));
     const pattern=parts[ch%4];
@@ -927,6 +1105,9 @@ const play=$('#play'),seek=$('#seek'),mute=$('#mute');
 function stamp(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function jump(t){player.currentTime=t;update()}
 const notes=[
+  '여러 도구를 오가는 작업의 예시입니다. 도구마다 기록이 남는 위치와 접근 가능한 범위가 다릅니다.',
+  '두 기록이 다를 때는 먼저 작성 시점과 적용 범위를 확인합니다. 나중에 쓴 대화라고 해서 현재 기준이 되는 것은 아닙니다.',
+  '지식 허브는 원본의 위치를 안내합니다. 원본은 각 프로젝트에 두고, 과거 대화는 로컬에서 조회하며, 검토한 방법에는 근거와 적용 조건을 남깁니다.',
   '허브는 여러 프로젝트를 연결하는 안내서입니다. 작업의 현재 상태는 각 프로젝트에서 관리하고, 로컬 대화 기록은 과거의 맥락을 찾는 데 씁니다.',
   '원본의 지문이 달라져도 설명이 여전히 맞을 수 있습니다. 관련 내용을 대조하고 유지한 이유를 남기거나, 수정하거나, 판단을 보류합니다.',
   '세션은 한 대화의 묶음이고 이벤트는 그 안의 메시지나 작업입니다. 검색용 사본만 남은 경우에는 원문 전체를 확인했다고 볼 수 없습니다.',
@@ -938,8 +1119,11 @@ const notes=[
   '규칙 삭제에는 실제 피해를 뒷받침하는 서로 다른 두 세션 이상의 근거가 필요합니다. 문구를 바꿀 때는 대상이 한 곳에서만 일치하는지도 확인합니다.',
   '승인은 검토한 대상과 범위에만 적용됩니다. 지침을 수정해도 외부 게시 권한까지 생기지는 않습니다.',
   '원본과 결정 기록에서 배경까지 확인되면 조회를 마칩니다. 빠진 맥락이 있을 때만 과거 대화를 찾고 그 결과를 현재 상태와 대조합니다.',
-  '스스로 설명해 보세요. 현재 기준은 어디에 있나요? 대화를 다시 읽으면 언제 버전이 늘어나나요? 검증을 통과한 제안은 누가 반영할 수 있나요?'
+  '스스로 설명해 보세요. 현재 기준은 어디에 있나요? 대화를 다시 읽으면 언제 버전이 늘어나나요? 검증을 통과한 제안은 누가 반영할 수 있나요?',
+  '새 도구에서도 안내 경로와 원본을 읽을 수 있어야 합니다. 과거 대화는 저장된 범위에서 찾고 공통 지식은 적용 조건을 먼저 확인합니다.'
 ];
+if([notes,scenes,durations].some(a=>a.length!==chapters.length) ||
+   chapters.some((c,i)=>c.length-2!==durations[i].length))throw Error('Guide chapter mismatch');
 const links=chapters.map(([title,question,...lines],i)=>{
   const button=document.createElement('button');
   button.innerHTML='<span>'+stamp(starts[i])+'</span>'+title;
@@ -960,7 +1144,7 @@ function update(){
   cancelAnimationFrame(tick);
   const t=player.currentTime;
   const {chapter,step,phase}=position(t);
-  const boundary=player.paused&&t<seconds&&phase<.04;
+  const boundary=player.paused&&t>0&&t<seconds&&phase<.04;
   draw(boundary?cues[chapter][step]+durations[chapter][step]*.87:t);
   play.textContent=player.ended?'다시 재생':player.paused?'재생':'일시정지';
   seek.value=t;$('output').textContent=stamp(t)+' / '+stamp(seconds);

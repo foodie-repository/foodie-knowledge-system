@@ -15,6 +15,8 @@ DEST = ROOT / 'dist/knowledge-guide.mp4'
 MASTER = HTML.with_suffix('.m4a')
 MUSIC = ROOT / 'motion/music/exploration-theme.flac'
 CREDIT = 'Music: Exploration Theme by Cleyton Kauffman (CC0 1.0) - https://opengameart.org/content/exploration-theme'
+TITLE = 'AI와 함께 일하는 사람을 위한 개인 지식 베이스'
+SUBTITLE = '지식의 축적부터 검색, 검증, 재사용까지'
 FPS = 30
 
 # Encode the current canvas directly in Edge. No per-frame PNG files.
@@ -70,14 +72,15 @@ def mix(folder, seconds):
         '[0:a]highpass=f=70,aformat=channel_layouts=stereo,'
         'loudnorm=I=-17:TP=-2.5:LRA=8,aresample=48000[v];'
         f'[1:a]atrim=duration={seconds},loudnorm=I=-32:TP=-8:LRA=5,aresample=48000,'
-        f'afade=t=in:d=1.2,afade=t=out:st={seconds-4}:d=4,asplit=2[m][bed];'
+        f'afade=t=in:d=2.3,afade=t=out:st={seconds-5}:d=5,asplit=2[m][bed];'
         '[v][m]amix=inputs=2:duration=first:normalize=0,'
         'alimiter=limit=0.88:level=false:latency=true[mix]'
     )
     encode = ['-c:a', 'aac', '-b:a', '192k', '-metadata', 'comment=' + CREDIT, '-movflags', '+faststart']
     subprocess.run(['ffmpeg', '-v', 'error', '-i', str(speech), '-stream_loop', '-1', '-i', str(MUSIC),
                     '-filter_complex', filters, '-map', '[mix]', *encode,
-                    '-metadata', 'title=개인 지식 베이스는 어떻게 작동할까?', str(result),
+                    '-metadata', 'title=' + TITLE, '-metadata', 'description=' + SUBTITLE,
+                    '-metadata', 'genre=교육 영상', str(result),
                     '-map', '[bed]', *encode, '-metadata', 'title=Exploration Theme',
                     '-metadata', 'artist=Cleyton Kauffman', str(music_only)], check=True)
     check_audio(result, seconds)
@@ -109,7 +112,7 @@ def render(page, folder):
         return
     frames = FPS * seconds
     chapters = folder / 'chapters.txt'
-    meta = [';FFMETADATA1', 'title=개인 지식 베이스는 어떻게 작동할까?', 'comment=' + CREDIT]
+    meta = [';FFMETADATA1', 'title=' + TITLE, 'description=' + SUBTITLE, 'genre=교육 영상', 'comment=' + CREDIT]
     for i, name in enumerate(titles):
         meta.extend(['[CHAPTER]', 'TIMEBASE=1/1', f'START={starts[i]}', f'END={starts[i+1]}', f'title={name}'])
     chapters.write_text('\n'.join(meta)+'\n')

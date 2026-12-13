@@ -18,7 +18,7 @@ page = (root / 'motion/knowledge-guide.html').read_text()
 chapters = ast.literal_eval(page.split('const chapters=', 1)[1].split('];', 1)[0] + ']')
 timing = json.loads(page.split('const durations=', 1)[1].split(';', 1)[0])
 # Keep the comparison order independent of the chapter order.
-cases = [(3, 1), (2, 1), (4, 0)]
+cases = [(6, 1), (5, 1), (7, 0)]
 rate = 44100
 
 
@@ -65,7 +65,7 @@ def export(folder):
     for n, (i, j) in enumerate(cases, 1):
         offset = sum(map(sum, timing[:i])) + sum(timing[i][:j])
         caption = chapters[i][j+2]
-        point, pause = (3.19, .22) if (i, j) == (3, 1) else pauses[caption]
+        point, pause = (3.19, .22) if '별도' in caption else pauses[caption]
         original, _ = sf.read(folder / f'{n}-A.wav', dtype='float32')
         raw, _ = sf.read(folder / f'{n}-B.wav', dtype='float32')
         a, _ = level(original)

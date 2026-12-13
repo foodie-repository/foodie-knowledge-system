@@ -20,7 +20,8 @@ def corrected(caption):
 
 
 def take(tts, voice, i, j, caption):
-    np.random.seed(190 + i * 10 + j)
+    # Preserve the reviewed takes from the twelve original chapters.
+    np.random.seed(160 + i * 10 + j)
     spoken = caption.replace('AI', '에이아이').replace('지식베이스라고', '지식 베이스라고')
     data, _ = tts.synthesize(spoken, voice_style=voice, lang='ko', speed=1.04, total_steps=18)
     return data.flatten()
