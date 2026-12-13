@@ -16,7 +16,7 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
-def check_images(page):
+def check_images(page, expected):
     images = page.evaluate("""async () => {
         const images = Array.from(document.images);
         for (const img of images) {
@@ -25,7 +25,7 @@ def check_images(page):
         }
         return images.map(img => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
     }""")
-    require(len(images) == 6 and all(images), f'{page.url}: invalid images {images}')
+    require(len(images) == expected and all(images), f'{page.url}: invalid images {images}')
 
 
 def check_page(page, root):
@@ -36,7 +36,7 @@ def check_page(page, root):
         if target.startswith('#'):
             require(page.locator(target).count(), f'Broken anchor {target}')
         else:
-            require((root / target).is_file(), f'Broken link {target}')
+            require((root / urlsplit(target).path).is_file(), f'Broken link {target}')
 
 
 def check_walkthrough(page, mobile):
@@ -85,6 +85,33 @@ def check_walkthrough(page, mobile):
         page.wait_for_function("!document.querySelector('.flow-packet')")
         page.click('#btn-next')
         require(stage.locator('.flow-packet').count() == 0, 'Motion reduction')
+
+
+def check_guide(page, width):
+    links = page.locator('.chapter-links')
+    require(links.count() == 16, 'Expected 16 chapter links')
+    labels = links.all_inner_texts()
+    for i in range(16):
+        pair = links.nth(i).locator('a')
+        require(pair.first.get_attribute('href') == f'guide.html#chapter-{i+1:02}', 'Film link')
+        require(pair.last.get_attribute('href') == f'slides.html#{2 if i == 0 else i+3}', 'Slide link')
+    links.nth(8).locator('a').first.click()
+    page.wait_for_url('**/guide.html#chapter-09')
+    page.wait_for_function("player.readyState >= 2 && !player.seeking && player.currentTime === starts[8]")
+    require(page.evaluate("player.src.startsWith('data:audio/mp4') && player.paused"), 'Missing narration')
+    require(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'Film overflow')
+    times = page.evaluate("starts.map(t => stamp(t).padStart(5, '0'))")
+    require(len(times) == 17, 'Unexpected chapter count')
+    for i, label in enumerate(labels):
+        require(f'{times[i]}–{times[i+1]}' in label, f'Chapter timing mismatch {i+1}: {label}')
+        page.evaluate("id => location.hash = id", f'chapter-{i+1:02}')
+        page.wait_for_function("i => !player.seeking && player.currentTime === starts[i]", arg=i)
+    page.click('#play')
+    page.wait_for_function('player.currentTime > starts[15]+.3')
+    page.click('#play')
+    require(page.evaluate('player.paused'), 'Pause film')
+    print(f'guide {width} OK, 16 chapter times, links, seeking and narration')
+    return times
 
 
 def check_motion(page, width):
@@ -147,7 +174,8 @@ def verify(browser, mobile):
         for stem in ['index', 'architecture', 'interactive']:
             page.goto(base + stem + '.html')
             if stem != 'interactive':
-                check_images(page)
+                check_images(page, 7 if stem == 'index' else 13)
+                require(page.locator('img[src^="diagrams/svg/"]').count() == 6, 'Missing diagram')
             if stem == 'index':
                 require(page.locator('a[download]').count() == int(not mobile), 'PDF link mismatch')
             check_page(page, root)
@@ -156,7 +184,7 @@ def verify(browser, mobile):
                     page.click('#theme-toggle')
                 page.wait_for_timeout(200)
                 bg = page.evaluate('getComputedStyle(document.documentElement).backgroundColor')
-                require(bg == {'light': 'rgb(248, 250, 252)', 'dark': 'rgb(11, 17, 32)'}[scheme],
+                require(bg == {'light': 'rgb(244, 240, 231)', 'dark': 'rgb(11, 17, 32)'}[scheme],
                         'Wrong theme: ' + scheme + ' ' + bg)
                 if stem != 'interactive':
                     page.screenshot(path=SHOTS / f'{stem}-{width}-{scheme}.png')
@@ -168,13 +196,19 @@ def verify(browser, mobile):
                 page.click('#theme-toggle')
             check_page(page, root)
             print(f'{stem} {width} OK')
+        page.goto(base + 'architecture.html')
+        times = check_guide(page, width)
         page.goto(base + 'motion.html')
         check_motion(page, width)
         page.goto(base + 'slides.html')
-        check_images(page)
-        require(page.locator('section').count() == 10, 'Expected ten slides')
+        check_images(page, 17)
+        require(page.locator('section').count() == 18, 'Expected 18 slides')
+        labels = page.locator('section .meta').all_text_contents()
+        require(len(labels) == 18, 'Missing slide labels')
+        for i, label in enumerate(labels[1:]):
+            require(times[max(0, i-1)] in label, 'Slide timing mismatch: ' + label)
         if not mobile:
-            for i in range(1, 11):
+            for i in range(1, 19):
                 page.goto(base + f'slides.html#{i}')
                 page.wait_for_timeout(220)
                 slide = page.locator(f'section[id="{i}"]')
@@ -183,6 +217,15 @@ def verify(browser, mobile):
                     s.getBoundingClientRect().left >= -1 && s.getBoundingClientRect().right <= innerWidth+1"""),
                         f'Clipped slide {i}')
                 page.screenshot(path=SHOTS / f'slide-{i:02}.png')
+            page.set_viewport_size({'width': 1280, 'height': 720})
+            page.mouse.move(640, 580)
+            page.wait_for_timeout(350)
+            require(page.evaluate("""() => {
+                const note = document.querySelector('section[id="18"] .point');
+                const controls = document.querySelector('.bespoke-marp-osc');
+                return note.getBoundingClientRect().bottom <= controls.getBoundingClientRect().top;
+            }"""), 'Marp controls cover the takeaway')
+            page.screenshot(path=SHOTS / 'widescreen.png')
         require(not errors, str(errors))
         print(f'slides {width} OK, no console or request errors')
     finally:
