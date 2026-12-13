@@ -6,34 +6,34 @@
 <title>개인 지식 베이스는 어떻게 작동할까? · Foodie Knowledge System</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#11162b;color:#f5f6ff;font:16px Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+body{margin:0;background:#222724;color:#f9f7f1;font:16px Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
 main{max-width:1600px;margin:auto;padding:20px 3% 42px}
 header,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header{justify-content:space-between;margin-bottom:16px}
 h1{font-size:clamp(19px,2vw,27px);letter-spacing:-.03em;margin:0}
-header span{color:#89ecd6;font-size:14px}
+header span{color:#a9d6c9;font-size:14px}
 canvas{display:block;width:100%;height:auto;cursor:pointer}
 .bar{padding:12px 0 18px}
-button,select{font:inherit;color:#eff2ff;border:none;border-radius:7px;background:#2a3353;padding:10px 14px;cursor:pointer}
-button:hover,select:hover{background:#414c73}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78ebd9;outline-offset:2px}
-button[aria-current],#play{background:#8ce9dc;color:#112539;font-weight:700}
-#seek{flex:1;min-width:60px;accent-color:#8ce9dc}
+button,select{font:inherit;color:#f4f3ee;border:none;border-radius:7px;background:#343c39;padding:10px 14px;cursor:pointer}
+button:hover,select:hover{background:#46514c}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b9d7ef;outline-offset:2px}
+button[aria-current],#play{background:#b6dfd1;color:#162d29;font-weight:700}
+#seek{flex:1;min-width:60px;accent-color:#b6dfd1}
 output{font-variant-numeric:tabular-nums}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 nav button{text-align:left;line-height:1.4}
 nav span{opacity:.72;margin-right:12px;font-size:.85em}
 #reading{display:none}
 @media(max-width:720px){#reading{display:block;font-size:16px;line-height:1.5;min-height:3em;margin:4px 0 14px}}
-#notes{margin:18px 0 0;padding:14px 18px;background:#1a2340;line-height:1.6;border-left:3px solid #8ce9dc}
-#notes b{color:#8ce9dc;margin-right:12px}
-details{margin-top:22px;color:#d9e0f9;line-height:1.7}
+#notes{margin:18px 0 0;padding:14px 18px;background:#2b322f;line-height:1.6;border-left:3px solid #b6dfd1}
+#notes b{color:#b6dfd1;margin-right:12px}
+details{margin-top:22px;color:#e9e6dd;line-height:1.7}
 summary{cursor:pointer}
 #script button{display:block;text-align:left;background:transparent;padding:6px}
-#script b{color:#8ce9dc;margin-right:12px}
+#script b{color:#b6dfd1;margin-right:12px}
 #script button:hover{text-decoration:underline}
 #stage.large{position:fixed;inset:0;z-index:2}
-#stage:is(:fullscreen,.large){background:#11162b;display:flex;flex-direction:column;justify-content:center}
+#stage:is(:fullscreen,.large){background:#222724;display:flex;flex-direction:column;justify-content:center}
 #stage:is(:fullscreen,.large) canvas{min-height:0;object-fit:contain}
 #stage:is(:fullscreen,.large) .bar{padding:8px 2%}
 @media(max-width:840px){nav{grid-template-columns:repeat(3,1fr)}body{font-size:14px}.bar{gap:6px}button,select{padding:9px 8px}}
@@ -68,8 +68,8 @@ const player=document.querySelector('audio');
 const chapters=[
   ['전체 구조','개인 지식 베이스의 구조',
     '지난달에 쓰던 AI 도구를 바꿨습니다. 새 도구는 어디서 작업 기준을 찾을까요?',
-    '보라색 길을 따라가 보세요. 허브가 안내한 프로젝트 문서에 현재 기준이 있습니다.',
-    '초록색 길에는 작업 중 나눈 대화가 쌓입니다. 이 기록은 지난 결정을 이해할 때 씁니다.'],
+    '파란 점선을 따라가 보세요. 허브가 안내한 프로젝트 문서에 현재 기준이 있습니다.',
+    '청록색 화살표를 따라 대화가 저장됩니다. 이 기록으로 당시의 결정을 이해할 수 있습니다.'],
   ['저장 위치','원본을 복사하지 않고 어떻게 찾을까?',
     '기준 문서를 두 곳에 복사하면, 한쪽만 고쳤을 때 어느 쪽이 최신인지 헷갈리겠죠.',
     '그래서 허브에 적힌 경로를 내 컴퓨터의 프로젝트 폴더에 이어 붙여 원본을 엽니다.',
@@ -135,7 +135,7 @@ function position(t){
   return {chapter,step,phase};
 }
 
-const navy = '#202850', violet = '#5941c9', teal = '#006e73', orange = '#bf4b21';
+const ink = '#252a2b', blue = '#365b85', teal = '#076661', orange = '#984220';
 const font = 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 const clamp = x => Math.min(1,Math.max(0,x));
 const mix = (a,b,k) => a+(b-a)*k;
@@ -173,10 +173,10 @@ function oval(x,y,a,b,c) {
 function shadow(x,y,a,b,strength=.24) {
   ctx.save();ctx.translate(x,y);ctx.scale(a,b);
   const g=ctx.createRadialGradient(0,0,0,0,0,1);
-  g.addColorStop(0,'rgba(44,45,119,'+strength+')');g.addColorStop(1,'rgba(44,45,119,0)');
+  g.addColorStop(0,'rgba(64,53,39,'+strength+')');g.addColorStop(1,'rgba(64,53,39,0)');
   oval(0,0,1,1,g);ctx.restore();
 }
-function text(s,x,y,size,weight=700,color=navy,align='center'){
+function text(s,x,y,size,weight=700,color=ink,align='center'){
   ctx.font=weight+' '+size+'px '+font;
   ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(s,x,y);
 }
@@ -184,22 +184,22 @@ function text(s,x,y,size,weight=700,color=navy,align='center'){
 function block(x,y,a,b,h,top,left,right) {
   const L=[x-a,y-a/2],R=[x+b,y-b/2],U=[x,y-h],V=[x-a,L[1]-h],W=[x+b,R[1]-h];
   face([[x,y],L,V,U],left);
-  face([[x,y],L,V,U],grad(x-a,y-h,x,y,'#ffffff30','#35227810'));
+  face([[x,y],L,V,U],grad(x-a,y-h,x,y,'#ffffff30','#59402b10'));
   face([[x,y],R,W,U],right);
-  face([[x,y],R,W,U],grad(x,y,x+b,y-h,'#101d5a22','#909dff30'));
+  face([[x,y],R,W,U],grad(x,y,x+b,y-h,'#20282120','#f6f0d514'));
   face([V,U,W,[x-a+b,y-h-(a+b)/2]],top);
   line([V,U,W],'#ffffff70',1.2);
 }
-const lilac=['#c0b8ff','#8064f1','#45339c'];
-const jade=['#a4f6ec','#2cb8ae','#087680'];
-const gold=['#ffdbad','#ff9861','#cd572c'];
-function plinth(t,bright) {
-  shadow(10,46,162,66,.32);
-  block(0,62,111,111,10,'#d8dafe','#babde9','#969dd5');
-  block(0,52,109,109,5,bright?'#55ece4':'#dce5ff','#e8edff',bright?'#24c7ba':'#818ccc');
-  block(0,47,112,112,16,grad(-72,0,80,0,'#fff','#fafaff','#e3e8ff'),'#e4e6ff','#bec5ef');
-  for(let i=0;i<3;i++) oval(61+i*10,9-i*5,2.6,2.8,bright||Math.sin(t*3+i)>0?'#fff':'#8793d1');
-  shadow(0,-10,93,38);
+const denim=['#97b9d3','#4b749c','#294964'];
+const jade=['#98d4c7','#329988','#08615e'];
+const clay=['#eec5a6','#d57e53','#9e492c'];
+function plinth(t,bright,height) {
+  shadow(12,49,154,57,.29);
+  block(0,62,111,111,10,'#d9d6cc','#c5c1b6','#969389');
+  block(0,52,109,109,5,bright?'#8ac2b4':'#d6dce0','#e9e7df',bright?'#398e80':'#657a86');
+  block(0,47,112,112,16,grad(-72,0,80,0,'#fff','#faf9f4','#e2ded4'),'#e6e3d9','#bbb8ae');
+  for(let i=0;i<3;i++) oval(61+i*10,9-i*5,2.6,2.8,bright||Math.sin(t*3+i)>0?'#fff':'#77786f');
+  shadow(2+height*.18,-9+height*.12,85+height*.6,35+height*.3,.32/(1+height*.035));
   const glint=clamp((t%3.4)/1.6);
   group(-105+105*glint, -22+52*glint,1,Math.sin(glint*Math.PI),()=>{
     line([[-6,-3],[6,3]],'#fff',3);
@@ -207,19 +207,19 @@ function plinth(t,bright) {
   });
 }
 function terminal(t) {
-  block(6,16,80,58,6,...lilac);
-  block(-14,-8,20,34,21,...lilac);
-  block(44,-12,112,11,82,'#9d93ff','#2d2961','#6f55d5');
+  block(6,16,80,58,6,...denim);
+  block(-14,-8,20,34,21,...denim);
+  block(44,-12,112,11,82,'#aac3d2','#283b44','#526f84');
   ctx.save();ctx.transform(1,.5,0,1,-62,-141);
-  rect(0,0,100,68,4,grad(0,0,100,68,'#282968','#151c48'));
+  rect(0,0,100,68,4,grad(0,0,100,68,'#263f4b','#132630'));
   ['#ff9077','#ffde93','#4de4c1'].forEach((c,i)=>oval(8+7*i,7,2,2,c));
-  line([[10,25],[17,32],[10,39]],'#64ffe0',3);
+  line([[10,25],[17,32],[10,39]],'#91ddcb',3);
   const k=1+Math.floor(t*4)%6;
-  for(let i=0;i<k;i++)rect(24+i*10,30,7,4,2,'#cbcdff');
-  rect(24+k*10,26,3,12,0,'#55ffd7');
-  rect(10,49,44,4,2,'#837cef');rect(58,49,18,4,2,'#a4f6ec');
+  for(let i=0;i<k;i++)rect(24+i*10,30,7,4,2,'#d7e2eb');
+  rect(24+k*10,26,3,12,0,'#97e3d0');
+  rect(10,49,44,4,2,'#81b0d4');rect(58,49,18,4,2,'#98d4c7');
   ctx.restore();
-  block(48,17,66,20,5,'#b3b3fb','#7376db','#403b93');
+  block(48,17,66,20,5,'#b6cbd6','#748e9d','#455a66');
   for(let i=0;i<3;i++)for(let j=0;j<9;j++){
     const x=-10+5*i+6*j,y=-17-2.5*i+3*j;
     line([[x,y],[x+3,y+1.5]],'#fff',2);
@@ -229,32 +229,33 @@ function library(t) {
   for(let i=0;i<3;i++){
     const lift=3*Math.sin(t*1.35+i*.65);
     const y=8-26*i-lift;
-    block(0,y,76,76,18,grad(-76,0,76,0,'#b4a2ff','#846beb'),'#7356db','#433499');
-    for(let j=0;j<4;j++)line([[14+j*12,y-15-j*6],[20+j*12,y-18-j*6]],j===1?'#70ffe9':'#eeeaff',3);
-    line([[-58,y-38],[-29,y-23]],'#c7bdff',3);
+    block(0,y,76,76,18,grad(-76,0,76,0,'#aac5d9','#7094b2'),'#416993','#244662');
+    for(let j=0;j<4;j++)line([[14+j*12,y-15-j*6],[20+j*12,y-18-j*6]],j===1?'#a9e3d9':'#f5f7f9',3);
+    line([[-58,y-38],[-29,y-23]],'#bed4e5',3);
   }
   const y=-120+3*Math.cos(t*2);
   shadow(0,-94,52,25);
-  block(0,y+22,49,49,5,'#fff','#e9e5ff','#aca0ee');
-  face([[14,y-21],[24,y-16],[30,y-20],[27,y-12],[37,y-16],[24,y-25]],'#ff8755');
-  for(let i=0;i<3;i++)line([[-28+i*10,y-1+i*5],[-1+i*10,y-14+i*5]],'#8770ed',3);
+  block(0,y+22,49,49,5,'#fff','#e7eaeb','#96aab7');
+  face([[14,y-21],[24,y-16],[30,y-20],[27,y-12],[37,y-16],[24,y-25]],'#c66539');
+  for(let i=0;i<3;i++)line([[-28+i*10,y-1+i*5],[-1+i*10,y-14+i*5]],'#4a7196',3);
 }
 function files(t){
+  const binders=[denim,['#bed2de','#739aba','#476986'],['#8eaec8','#365b85','#233d5a']];
   for(let i=0;i<3;i++){
     const x=-32+24*i,y=7+i*12-(i===1?9+6*Math.cos(t*1.6):0);
-    block(x,y,20,70,77,...[lilac,jade,gold][i]);
+    block(x,y,20,70,77,...binders[i]);
     line([[x-15,y-68],[x-5,y-63]],'#fff',4);
     oval(x-10,y-21,4,5,'#fff');
-    block(x,y-76,17,64,3,'#fff','#f3f0ff','#cbcbea');
+    block(x,y-76,17,64,3,'#fff','#eef0f1','#bbc7cc');
   }
-  block(52,24,70,14,55,...gold);
+  block(52,24,70,14,55,'#bbd2e3','#628daf','#3c5b74');
   line([[-4,-46],[18,-35]],'#fff',6);
 }
 function cylinder(y) {
-  const g=grad(-56,0,56,0,'#109e99','#54dacc','#18adab','#0b6576');
+  const g=grad(-56,0,56,0,'#087d78','#65bdac','#26988c','#074f50');
   oval(0,y,56,25,g);ctx.fillStyle=g;ctx.fillRect(-56,y-23,112,23);
-  oval(0,y-23,56,25,'#bcfff0');oval(0,y-25,52,23,'#82edda');
-  oval(0,y-25,26,11,'#b8ffec');
+  oval(0,y-23,56,25,'#c9eee3');oval(0,y-25,52,23,'#87cdbb');
+  oval(0,y-25,26,11,'#c3ebdb');
   for(let j=0;j<3;j++)oval(22+j*10,y+11-j*4,2.7,3,'#edfffa');
 }
 function storage(t,arrivals) {
@@ -266,44 +267,44 @@ function storage(t,arrivals) {
 }
 function filter(t){
   block(0,4,23,23,34,...jade);
-  face([[-60,-92],[0,-62],[0,-23],[-23,-35]],'#39c3b4');
-  face([[60,-92],[0,-62],[0,-23],[23,-35]],'#178384');
+  face([[-60,-92],[0,-62],[0,-23],[-23,-35]],'#4aab96');
+  face([[60,-92],[0,-62],[0,-23],[23,-35]],'#18736c');
   block(0,-61,61,61,10,...jade);
-  block(0,-79,32,32,4,'#40c7b5','#37ad97','#0d7f83');
-  block(-16,-112+5*Math.sin(t*2),16,16,16,...lilac);
-  block(26,-94+6*Math.cos(t*2),12,12,12,...gold);
+  block(0,-79,32,32,4,'#75bfab','#3e9e88','#126761');
+  block(-16,-112+5*Math.sin(t*2),16,16,16,...denim);
+  block(26,-94+6*Math.cos(t*2),12,12,12,...clay);
 }
 function reviewer(){
-  oval(-18,-29,37,17,'#d56330');
-  rect(-55,-78,74,52,[36,36,2,2],grad(-55,0,19,0,'#ffca8b','#fb6e32'));
-  oval(-18,-28,37,16,grad(-55,0,19,0,'#ffca8b','#fb6e32'));
+  oval(-18,-29,37,17,'#994625');
+  rect(-55,-78,74,52,[36,36,2,2],grad(-55,0,19,0,'#f3be91','#c66539'));
+  oval(-18,-28,37,16,grad(-55,0,19,0,'#f3be91','#c66539'));
   const g=ctx.createRadialGradient(-30,-112,3,-18,-100,27);
-  g.addColorStop(0,'#ffe1ae');g.addColorStop(1,'#ff934c');
+  g.addColorStop(0,'#fbe1bf');g.addColorStop(1,'#df8d5c');
   oval(-18,-99,27,28,g);
   ctx.save();ctx.transform(1,-.42,0,1,27,-33);
-  oval(5,4,32,32,'#c24b1a');oval(0,0,32,32,'#ff8a48');
+  oval(5,4,32,32,'#913816');oval(0,0,32,32,'#c66539');
   line([[-16,-5],[-4,10],[16,-12]],'#fff',7);ctx.restore();
 }
 function rules(t){
   for(let i=0;i<3;i++){
     const x=-32+36*i,y=-18+18*i;
-    block(x,y,15,74,12,...gold);
+    block(x,y,15,74,12,...denim);
     const d=27+9*Math.sin(t+i*2);
-    block(x+d,y-d/2-6,22,22,22,'#fff','#8371fc','#4838a8');
+    block(x+d,y-d/2-6,22,22,22,'#fff','#d6d6cb','#969b97');
   }
 }
 
 const intake=[[320,308],[450,373],[450,399]];
 
 const routes=[
-  [[[304,260],[410,207],[652,207]],violet,true],
-  [[[904,207],[1200,207]],violet,true],
+  [[[304,260],[410,207],[652,207]],blue,true],
+  [[[904,207],[1200,207]],blue,true],
   [intake,teal,false],
   [[[571,585],[687,585]],teal,false],
   [[[913,550],[1000,466]],teal,false],
   [[[1008,375],[866,257]],orange,false],
   [[[1201,432],[1354,509]],orange,false],
-  [[[1506,596],[1534,610],[1534,742],[68,742],[68,336],[115,312]],'#68719e',false]
+  [[[1506,596],[1534,610],[1534,742],[68,742],[68,336],[115,312]],'#676e68',false]
 ];
 function trace(points,pct){
   const lengths=points.slice(1).map(([x,y],i)=>Math.hypot(x-points[i][0],y-points[i][1]));
@@ -341,25 +342,25 @@ const nodes=[
 ];
 
 
-const paper='#ffffff',muted='#536382',faint='#dbe2f2',green='#007f7e';
+const paper='#ffffff',muted='#545b58',faint='#dddcd4';
 function adapter(t){
-  block(0,19,79,79,24,...lilac);
+  block(0,19,79,79,24,...denim);
   block(0,-3,73,73,12,...jade);
   for(let i=0;i<3;i++){
     const x=-28+i*28,y=-32+i*14-4*Math.sin(t*2+i);
-    block(x,y,21,54,58,...[lilac,gold,jade][i]);
+    block(x,y,21,54,58,...jade);
     line([[x-15,y-38],[x-6,y-33]],paper,3);
     line([[x-15,y-29],[x-6,y-24]],paper,3);
-    block(x+12,y-69,8,22,10,'#ffffff','#ccd5f6','#7b8aba');
+    block(x+12,y-69,8,22,10,'#ffffff','#d7dfdc','#80948e');
   }
 }
 function indexBook(t){
   for(let i=0;i<3;i++){
     const y=-12-i*18;
-    block(0,y,69,80,14,...lilac);
-    block(0,y-3,66,78,8,'#fbffff','#f1eaff','#b8b4ed');
+    block(0,y,69,80,14,...jade);
+    block(0,y-3,66,78,8,'#fffefa','#e3eeea','#8eb2a9');
   }
-  for(let j=0;j<4;j++)line([[-43+j*11,-95+j*5.5],[-4+j*11,-114+j*5.5]],'#6c64b2',2.5);
+  for(let j=0;j<4;j++)line([[-43+j*11,-95+j*5.5],[-4+j*11,-114+j*5.5]],'#41796f',2.5);
   lens(22+9*Math.sin(t*1.3),-81+4*Math.cos(t*1.3),.75);
 }
 function volume(t){
@@ -379,7 +380,7 @@ function appear(at,fn,d=.68){
 function label(s,x,y,c=muted,size=26){
   text(s,x,y,size,620,c);
 }
-function pill(s,x,y,c=violet,bg='#eae7ff',size=24){
+function pill(s,x,y,c=blue,bg='#e1ebf3',size=24){
   ctx.font='680 '+size+'px '+font;
   const w=ctx.measureText(s).width+40;
   rect(x-w/2,y-23,w,46,23,bg);
@@ -388,7 +389,7 @@ function pill(s,x,y,c=violet,bg='#eae7ff',size=24){
 function flow(pts,c,at,d=1.3,dashed=false){
   const k=ease(local,at,d);
   group(0,0,1,k,()=>{
-    line(pts,'#dee4f2',9);
+    line(pts,'#dddcd2',9);
     rail(pts,c,dashed,k,4);
     if(k>.97){
       const q=((local-at-d+3)%3)/3;
@@ -399,7 +400,7 @@ function flow(pts,c,at,d=1.3,dashed=false){
 }
 function card(x,y,w,h,c=paper){
   shadow(x+w/2,y+h-2,w*.62,36,.12);
-  rect(x,y+5,w,h,20,'#c7d0ee88');
+  rect(x,y+5,w,h,20,'#b1aba080');
   rect(x,y,w,h,20,c);
 }
 function dot(x,y,c,ok=true){
@@ -408,36 +409,37 @@ function dot(x,y,c,ok=true){
   else line([[x-7,y],[x+7,y]],paper,4);
 }
 function entry(x,y,w,title,body,c,active=true){
-  card(x,y,w,112,active?paper:'#f1f3fa');
-  rect(x+16,y+19,6,74,3,active?c:'#c6cde0');
+  card(x,y,w,112,active?paper:'#eeece6');
+  rect(x+16,y+19,6,74,3,active?c:'#bdbbb4');
   text(title,x+44,y+45,30,730,active?c:muted,'left');
-  text(body,x+44,y+84,25,540,navy,'left');
+  text(body,x+44,y+84,25,540,ink,'left');
 }
 function sheet(x,y,s,c,kind=0){
   group(x,y,s,1,()=>{
     shadow(0,80,108,29);
     rect(-70,-88,148,178,14,c);
-    rect(-81,-101,154,184,15,'#cad2ed');
-    rect(-78,-98,148,178,14,grad(-76,-95,65,75,paper,'#f4f7ff'));
-    face([[34,-98],[70,-62],[34,-62]],'#cad4f3');
+    rect(-81,-101,154,184,15,'#d9d6ca');
+    rect(-78,-98,148,178,14,grad(-76,-95,65,75,paper,'#f9f8f2'));
+    face([[34,-98],[70,-62],[34,-62]],'#cacbc4');
     rect(-60,-76,61,12,6,c);
-    for(let j=0;j<4;j++) rect(-60,-41+23*j,[98,108,72,87][j],8,4,'#c8cfe6');
+    for(let j=0;j<4;j++) rect(-60,-41+23*j,[98,108,72,87][j],8,4,'#c7ccc8');
     if(kind===1)dot(54,60,c);
     if(kind===2)lens(45,43,.77);
   });
 }
 function lens(x,y,s){
   group(x,y,s,1,()=>{
-    line([[25,25],[62,62]],navy,20);
-    oval(0,0,48,48,navy);oval(0,0,39,39,'#c7fff2dc');
+    line([[25,25],[62,62]],ink,20);
+    oval(0,0,48,48,ink);oval(0,0,39,39,'#bde3d7ee');
     line([[-25,-7],[-13,-20]],paper,7);
   });
 }
 function model(i,x,y,s,at=0,name=nodes[i][2],sub='',state=1){
   const k=ease(local,at,.8);
   group(x,y+28*(1-k),s*(.82+.18*k),k*state,()=>{
-    plinth(clock,i===3||i===4);
-    group(0,-4+2.6*Math.sin(clock*1.9+i)-44*(1-k),1,1,()=>{
+    const height=4-2.6*Math.sin(clock*1.9+i)+44*(1-k);
+    plinth(clock,i===3||i===4||name==='FTS5',height);
+    group(0,-height,1,1,()=>{
       if(i===3)volume(local-at);
       else if(i===4&&name==='어댑터')adapter(clock);
       else if(i===1&&name==='FTS5')indexBook(clock);
@@ -452,8 +454,10 @@ function model(i,x,y,s,at=0,name=nodes[i][2],sub='',state=1){
 function packet(path,at,d,palette=jade){
   const k=clamp((local-at)/d);
   const [x,y]=trace(path,k).at(-1);
-  group(x,y-16*Math.sin(Math.PI*k),1,Math.min(1,k*9,(1-k)*9),()=>{
-    shadow(0,16,42,14);block(0,10,26,26,20,...palette);
+  const height=16*Math.sin(Math.PI*k);
+  group(x,y-height,1,Math.min(1,k*9,(1-k)*9),()=>{
+    shadow(height*.24,16+height,36+height*.42,12+height*.17,.3-height*.009);
+    block(0,10,26,26,20,...palette);
     line([[-9,-18],[0,-23],[9,-18]],paper,3);
   });
 }
@@ -470,16 +474,16 @@ function overview(end){
     if(end&&step===1){
       packet(routes[3][0],6.2,1.3);
       packet(routes[4][0],7.5,1.3);
-      packet(routes[6][0],9.4,1.45,gold);
+      packet(routes[6][0],9.4,1.45,clay);
     }
     if(!end&&step===1){
-      for(let j=0;j<2;j++)packet(routes[j][0],6.6+j*1.95,1.85,lilac);
+      for(let j=0;j<2;j++)packet(routes[j][0],6.6+j*1.95,1.85,denim);
     }
     nodes.forEach(([x,y,n,,a],i)=>model(i,x,y,1,end?0:a,n,'',lit.has(i)?1:.4));
     appear(2.45,()=>{
-      label('안내 조회',506,184,violet,23);label('위치 참조',1062,184,violet,23);
+      label('안내 조회',506,184,blue,23);label('위치 참조',1062,184,blue,23);
       label('대화 수집',530,387,teal,23);
-      if(end) pill(['월요일 마감 기록','검증과 승인 필요','현재 기준  ·  금요일'][step],759,367,step===1?orange:teal,step===1?'#ffead9':'#d1f5ee');
+      if(end) pill(['월요일 마감 기록','검증과 승인 필요','현재 기준  ·  금요일'][step],759,367,step===1?orange:teal,step===1?'#ffead9':'#d8efe6');
       label('승인 후 반영',1110,265,orange,23);
       label('전역 지침·스킬 동기화',645,726,muted,23);
     });
@@ -489,43 +493,43 @@ function sources(){
   const link=[[548,380],[1050,380]];
   model(1,334,404,1.73,0,'지식 허브','안내 · 공통 방법 · 결정 기록');
   model(2,1262,404,1.73,.3,'프로젝트 원본','문서 · 코드 · 데이터');
-  flow(link,violet,1.25,2.1,true);
+  flow(link,blue,1.25,2.1,true);
   appear(1.7,()=>pill('위치만 참조',800,317));
   if(step===0)appear(2.9,()=>{
-    sheet(796,523,.62,violet);
-    label('기준 문서는 프로젝트 한 곳에서 관리',800,650,navy,27);
+    sheet(796,523,.62,blue);
+    label('기준 문서는 프로젝트 한 곳에서 관리',800,650,ink,27);
   });
   if(step===1){
     appear(6,()=>entry(546,431,508,'로컬 등록 위치','작업 폴더 / 연구',teal));
-    appear(7.8,()=>entry(546,565,508,'허브의 상대 경로','문서 / 기준.md',violet));
-    appear(9.6,()=>pill('작업 폴더 / 연구 / 문서 / 기준.md',800,724,teal,'#d3f7ed'));
+    appear(7.8,()=>entry(546,565,508,'허브의 상대 경로','문서 / 기준.md',blue));
+    appear(9.6,()=>pill('작업 폴더 / 연구 / 문서 / 기준.md',800,724,teal,'#d6ece6'));
   }
   if(step===2){
     appear(12,()=>entry(534,441,530,'SHA-256 · 원본의 지문','이전  51df…     →     현재  b347…',orange));
-    appear(14,()=>entry(534,582,530,'근거 다시 확인','인용한 부분도 바뀌었을까?',violet));
+    appear(14,()=>entry(534,582,530,'근거 다시 확인','인용한 부분도 바뀌었을까?',blue));
   }
 }
 function collection(){
-  const c=[violet,teal,orange,'#4159b8'];
+  const c=[teal,'#27655f','#37867a','#23626c'];
   ['Codex','Claude Code','Antigravity','OmO'].forEach((n,i)=>{
     appear(i*.31,()=>{
       const y=231+i*119;
-      card(85,y,328,90);text(n,160,y+55,29,720,navy,'left');
+      card(85,y,328,90);text(n,160,y+55,29,720,ink,'left');
       rect(110,y+24,22,42,7,c[i]);
       flow([[418,y+45],[487,y+45],[570,455]],c[i],1.7+i*.3);
     });
   });
   appear(1.8,()=>{
     model(4,714,471,1.22,1.7,'어댑터','읽기 전용');
-    pill('도구별 형식 변환',714,242,teal,'#dbf7f4');
+    pill('도구별 형식 변환',714,242,teal,'#d9efe9');
   });
   flow([[854,455],[1000,455]],teal,3.1);
-  for(let i=0;i<6;i++)packet([[837,455],[1010,455]],3.35+i*2.5,1.44,[lilac,jade,gold][i%3]);
+  for(let i=0;i<6;i++)packet([[837,455],[1010,455]],3.35+i*2.5,1.44,jade);
   appear(4,()=>{
     card(1018,210,500,505);
-    text('공통 이벤트',1060,276,34,770,navy,'left');
+    text('공통 이벤트',1060,276,34,770,ink,'left');
     if(step===0){
-      sheet(1268,454,1.03,violet);
+      sheet(1268,454,1.03,blue);
       label('메시지와 작업을 같은 형식으로',1268,638);
     }else{
       const list=step===1?[['출처','Codex'],['세션 ID','S-12  ·  대화 한 묶음'],['이벤트 ID','E-07  ·  메시지 하나'],['내용','금요일 마감']]:
@@ -533,7 +537,7 @@ function collection(){
       list.forEach(([a,b],i)=>appear(step*6+i*.67,()=>{
         const y=354+i*87;
         line([[1058,y-47],[1474,y-47]],faint,2);
-        text(a,1058,y,25,670,teal,'left');text(b,1475,y,25,640,navy,'right');
+        text(a,1058,y,25,670,teal,'left');text(b,1475,y,25,640,ink,'right');
       }));
     }
   });
@@ -546,13 +550,13 @@ function classify(){
   flow([[440,425],[540,425]],teal,.7);
   appear(k,()=>{
     card(555,224,633,444);
-    text(['등록 경로 비교','Git 워크트리 확인','일치하는 경로 없음'][step],600,291,34,740,navy,'left');
+    text(['등록 경로 비교','Git 워크트리 확인','일치하는 경로 없음'][step],600,291,34,740,ink,'left');
     const data=[['연구 / 분석 / 초안','연구','연구 / 분석'],['별도 작업 폴더','Git 연결 정보','연구 / 분석'],['새 작업 / 기록','등록 경로 없음','본 저장소도 일치하지 않음']][step];
     text(data[0],600,361,31,650,teal,'left');
     data.slice(1).forEach((n,i)=>appear(k+.65+i*.9,()=>{
       const y=403+109*i;
-      rect(594,y,555,84,14,i===1&&step<2?'#d9f8ee':'#edf0fa');
-      text(n,628,y+53,28,670,navy,'left');
+      rect(594,y,555,84,14,i===1&&step<2?'#d5ebe3':'#efefeb');
+      text(n,628,y+53,28,670,ink,'left');
       dot(1102,y+42,i===1&&step<2?teal:muted,i===1&&step<2);
     }));
   });
@@ -560,7 +564,7 @@ function classify(){
   appear(k+2.8,()=>{
     sheet(1400,423,.85,step===2?orange:teal,step===2?0:1);
     text(right[step],1400,576,31);
-    pill(desc[step],1384,646,step===2?orange:teal,step===2?'#ffecdc':'#dcf9ef',21);
+    pill(desc[step],1384,646,step===2?orange:teal,step===2?'#ffecdc':'#d5ebe3',21);
   });
 }
 function revisions(){
@@ -569,24 +573,24 @@ function revisions(){
   model(3,272,460,1.46,0,'SQLite','이력 보관');
   appear(.5,()=>{
     card(536,233,980,444);
-    text('이벤트  E-07',591,298,33,770,navy,'left');
-    pill('같은 ID',1368,287,teal,'#dcf6f1');
+    text('이벤트  E-07',591,298,33,770,ink,'left');
+    pill('같은 ID',1368,287,teal,'#d5ece4');
     line([[590,337],[1462,337]],faint,2);
   });
   if(step===0){
     ['Codex','세션 S-12','이벤트 E-07'].forEach((n,i)=>appear(1.1+i*.82,()=>{
       const x=732+294*i;
-      rect(x-121,409,242,98,18,'#edeaff');
-      text(n,x,469,30,700,violet);
+      rect(x-121,409,242,98,18,'#e0eaf2');
+      text(n,x,469,30,700,blue);
       if(i<2)label('+',x+147,467);
     }));
-    appear(3.72,()=>label('출처와 두 ID가 같으면 같은 기록입니다.',1020,597,navy,30));
+    appear(3.72,()=>label('출처와 두 ID가 같으면 같은 기록입니다.',1020,597,ink,30));
   }else{
-    appear(6,()=>entry(590,381,362,'버전 1 · 보관','금요일 마감  ·  4f20…',violet));
+    appear(6,()=>entry(590,381,362,'버전 1 · 보관','금요일 마감  ·  4f20…',blue));
     flow([[961,438],[1084,438]],changed?teal:muted,k+.6,1.25);
     appear(k+1.25,()=>entry(1102,381,362,changed?'버전 2 · 추가':'다시 읽은 내용',changed?'월요일 마감  ·  91eb…':'금요일 마감  ·  4f20…',changed?teal:muted));
     appear(k+2.45,()=>{
-      pill(changed?'내용 변경  ·  버전 2개 보존':'내용 동일  ·  버전 1개 유지',1028,576,teal,'#dcf7ee',28);
+      pill(changed?'내용 변경  ·  버전 2개 보존':'내용 동일  ·  버전 1개 유지',1028,576,teal,'#d5ebe3',28);
       label('비교 기준은 내용의 SHA-256 해시입니다.',1026,646,muted,22);
     });
   }
@@ -607,11 +611,11 @@ function search(){
     const tags=['프로젝트','월별 연대기','세션 목록','대화 열람'];
     tags.forEach((s,i)=>{
       const x=230+i*380;
-      if(i<3)flow([[x+106,431],[x+259,431]],violet,30.7+i*.85,1.2);
+      if(i<3)flow([[x+106,431],[x+259,431]],blue,30.7+i*.85,1.2);
       appear(30.15+i*.86,()=>{
         if(i===0)model(2,x,458,.87,30,'');
         if(i===1)calendar(x,438,'6월');
-        if(i>=2)sheet(x,428,1,i===2?violet:teal,i===2?2:1);
+        if(i>=2)sheet(x,428,1,i===2?blue:teal,i===2?2:1);
         text(s,x,623,32);
       });
     });
@@ -622,7 +626,7 @@ function search(){
   const pairs=s=>Array.from({length:s.length-1},(_,i)=>s.slice(i,i+2));
   const parts=pairs(word),wanted=pairs(query);
   const match=step>=3, found=step===4;
-  const mint='#d5f8ef';
+  const mint='#d7eee6';
   model(3,225,443,1.23,6,'SQLite','대화 본문');
   model(1,1375,443,1.23,6.15,'FTS5','검색 색인');
   appear(6,()=>{
@@ -642,7 +646,7 @@ function search(){
     const slide=ease(local,13.23,.47)+ease(local,14.47,.47)+ease(local,15.71,.47);
     const focus=592+104*slide;
     if(!match){
-      label('원래 단어와 두 글자 조각을 함께 색인',800,251,violet,27);
+      label('원래 단어와 두 글자 조각을 함께 색인',800,251,teal,27);
       rect(focus-43,284,190,96,21,mint);
       ctx.strokeStyle=teal;ctx.lineWidth=3;ctx.stroke();
       [...word].forEach((s,i)=>text(s,592+104*i,352,56,790));
@@ -669,15 +673,15 @@ function search(){
       group(cx,y,.82+.18*drop,drop,()=>{
         if(glow){
           shadow(0,35,98,25,.16);
-          rect(-82,-50,164,100,22,'#94efdb');
+          rect(-82,-50,164,100,22,'#89cbb8');
         }
-        rect(-76,-44,152,88,17,glow>.45?teal:match?'#eef0f8':'#e9e6ff');
-        text(s,0,12,36,750,glow>.45?paper:match?muted:violet);
+        rect(-76,-44,152,88,17,glow>.45?teal:match?'#eeefeb':mint);
+        text(s,0,12,36,750,glow>.45?paper:match?muted:teal);
         if(hit)group(62,-40,1,glow,()=>dot(0,0,teal));
       });
     });
     if(!match){
-      label('바이그램  ·  한 글자씩 옮겨 짚은 두 글자',800,614,navy,30);
+      label('바이그램  ·  한 글자씩 옮겨 짚은 두 글자',800,614,ink,30);
       appear(13.8,()=>label('‘식베’처럼 뜻이 없는 조합도 생깁니다.',800,676,muted,27));
     }else if(!found){
       appear(20.8,()=>pill('베이  +  이스    →    기록 42',800,632,teal,mint,31));
@@ -697,15 +701,15 @@ function search(){
 }
 function calendar(x,y,value){
   group(x,y,1,1,()=>{
-    card(-96,-82,192,165);rect(-96,-82,192,49,[20,20,0,0],violet);
-    for(const j of [-54,54])rect(j-7,-101,14,40,7,navy);
+    card(-96,-82,192,165);rect(-96,-82,192,49,[20,20,0,0],blue);
+    for(const j of [-54,54])rect(j-7,-101,14,40,7,ink);
     text(value,0,47,53,800);
   });
 }
 function daily(){
   calendar(270,431,step===0?'오늘':step===1?'7일':'4회');
   text(['오늘 수집 결과 확인','직전 백업 이후','최근 백업 보존'][step],270,626,31);
-  flow([[417,435],[581,435]],violet,.8);
+  flow([[417,435],[581,435]],blue,.8);
   const data=[
     [['이미 성공','오늘 수집을 건너뜁니다.'],['아직 성공하지 않음','수집을 실행하고 상태를 점검합니다.'],['수집 실패','다음 실행에서 다시 시도합니다.']],
     [['조건 1　수집 성공','대화 기록을 정상적으로 읽었습니다.'],['조건 2　점검 정상','저장소 상태를 확인했습니다.'],['조건 3　7일 경과','세 조건이 맞으면 압축 백업을 만듭니다.']],
@@ -720,10 +724,10 @@ function proposal(){
   const at=step*6;
   model(4,788,456,1.38,0,'큐레이터','요청 시 실행');
   flow([[463,435],[622,435]],teal,1);
-  flow([[956,435],[1106,435]],step===1?orange:violet,at+1.2);
+  flow([[956,435],[1106,435]],step===1?orange:blue,at+1.2);
   const rows=[['여러 세션','반복된 문제'],['세션 A','표에서 단위 누락'],['세션 A · B','두 대화에서 단위 누락']][step];
   appear(at,()=>{
-    for(let j=0;j<[3,1,2][step];j++)sheet(235+56*j,423-j*20,.88,[violet,teal,orange][j]);
+    for(let j=0;j<[3,1,2][step];j++)sheet(235+56*j,423-j*20,.88,[blue,teal,orange][j]);
     text(rows[0],284,593,33);label(rows[1],284,638);
   });
   if(step===0){
@@ -739,7 +743,7 @@ function proposal(){
       card(1122,229,397,428);
       text('변경 제안서',1320,302,35);
       ['근거  ·  세션 A와 B','전  ·  표를 작성한다','후  ·  표에 단위를 쓴다'].forEach((s,i)=>appear(13.65+i*.6,()=>{
-        dot(1164,368+71*i,teal);text(s,1199,378+71*i,25,620,navy,'left');
+        dot(1164,368+71*i,teal);text(s,1199,378+71*i,25,620,ink,'left');
       }));
       pill('제안만 저장  ·  적용 전',1320,593);
     });
@@ -747,15 +751,15 @@ function proposal(){
 }
 function verify(){
   const at=step*6;
-  appear(0,()=>{sheet(300,421,1.5,violet,2);text('변경 제안서',300,639,33)});
+  appear(0,()=>{sheet(300,421,1.5,blue,2);text('변경 제안서',300,639,33)});
   const list=[
     [['같은 세션에서 두 번 인용','A + A  →  한 세션만 확인됨'],['다른 세션에서도 확인','A + B  →  규칙 변경에 필요한 기본 두 세션 충족'],['인용 확인','제안에 붙인 인용과 근거를 대조합니다.']],
     [['제안 시점','대상 파일의 해시   8a31…'],['현재 시점','대상 파일의 해시   c942…'],['적용 중단','대상 파일이 바뀌어 다시 검토해야 합니다.']],
     [['수정 후 재검증','새 제안의 해시도 c942…로 현재 파일과 같습니다.'],['편집 유형별 점검','내용 보존, 분량 제한, 스킬 중복 등을 확인합니다.'],['자동 검증 통과','사람이 근거와 적용 범위를 판단합니다.']]
   ][step];
-  flow([[478,425],[610,425]],violet,.7,1.25);
+  flow([[478,425],[610,425]],blue,.7,1.25);
   list.forEach(([s,b],i)=>appear(at+.25+i*1.12,()=>{
-    const c=step===1&&i!==0||step===0&&i===0?orange:step===2?teal:violet;
+    const c=step===1&&i!==0||step===0&&i===0?orange:step===2?teal:blue;
     entry(651,232+i*151,840,s,b,c);
     if(i===2)dot(1434,286+i*151,c,step!==1);
   }));
@@ -764,7 +768,7 @@ function approvals(){
   model(5,285,432,1.45,0,'사람의 검토','근거와 적용 범위 확인');
   if(step===0){
     ['승인','보류','거절'].forEach((n,i)=>{
-      const y=275+i*165,c=[teal,orange,muted][i];
+      const y=275+i*165,c=[orange,'#805e27',muted][i];
       flow([[458,426],[599,426],[720,y],[838,y]],c,.6+i*.89);
       appear(1.1+i*.89,()=>entry(860,y-56,598,n,['허용한 항목만 반영합니다.','추가 확인이 필요합니다.','적용하지 않고 이유를 기록합니다.'][i],c));
     });
@@ -772,12 +776,12 @@ function approvals(){
   }else{
     const k=step*6;
     const path=[[464,420],[678,420]];
-    flow(path,teal,k+.25,1);packet(path,k+.7,1.25);
-    appear(k+.15,()=>pill('승인',575,355,teal,'#d6f6eb'));
+    flow(path,orange,k+.25,1);packet(path,k+.7,1.25,clay);
+    appear(k+.15,()=>pill('승인',575,355,orange,'#ffead9'));
     model(step===1?1:6,850,445,1.36,k+.55,step===1?'지식 허브':'전역 지침·스킬');
     if(step===1){
-      appear(8,()=>entry(1080,263,466,'공통 방법','출처와 적용 한계를 포함한 초안',violet));
-      appear(9.4,()=>entry(1080,421,466,'결정 기록','판단 시점과 근거를 보존',violet));
+      appear(8,()=>entry(1080,263,466,'공통 방법','출처와 적용 한계를 포함한 초안',blue));
+      appear(9.4,()=>entry(1080,421,466,'결정 기록','판단 시점과 근거를 보존',blue));
       appear(10,()=>pill('Git으로 변경 이력 관리',1313,632));
     }else{
       flow([[1027,420],[1218,420]],orange,13.5);
@@ -793,7 +797,7 @@ function lookup(){
   ids.forEach((id,i)=>{
     const x=275+i*525;
     model(id,x,455,1.44,step*6+i*.78,names[i],notes[i]);
-    if(i<2)flow([[x+182,416],[x+345,416]],past?teal:violet,step*6+.55+i*.8,1.1,true);
+    if(i<2)flow([[x+182,416],[x+345,416]],past?teal:step===2&&i===1?orange:blue,step*6+.55+i*.8,1.1,true);
   });
   appear(step*6+2.8,()=>pill(['이번 달 기준은 무엇일까?','지난달에는 왜 달랐을까?','지난달의 예외는 이번 달에 적용되지 않습니다'][step],800,175));
 }
@@ -802,19 +806,27 @@ function lookup(){
 const scenes=[()=>overview(false),sources,collection,classify,revisions,search,daily,proposal,verify,approvals,lookup,()=>overview(true)];
 const backdrop=document.createElement('canvas');
 backdrop.width=canvas.width;backdrop.height=canvas.height;
+/* Keep the paper grain fixed across frames and seeks. */
+const grid=document.createElement('canvas');
+grid.width=canvas.width;grid.height=canvas.height;
 function background(){
   const b=backdrop.getContext('2d');
-  const glow=b.createLinearGradient(0,0,1830,925);
-  glow.addColorStop(0,'#fbfcff');glow.addColorStop(.58,'#f0f3ff');glow.addColorStop(1,'#e1e8ff');
-  b.fillStyle=glow;b.fillRect(0,0,1920,1080);
-  for(const [x,y,c] of [[100,860,'#adfff344'],[1500,160,'#dac6ff59']]){
-    const g=b.createRadialGradient(x,y,0,x,y,740);g.addColorStop(0,c);g.addColorStop(1,'#ffffff00');
-    b.fillStyle=g;b.fillRect(0,0,1920,1080);
+  b.fillStyle='#f4f0e7';
+  b.fillRect(0,0,backdrop.width,backdrop.height);
+  let seed=51;
+  function random(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
   }
-  b.strokeStyle='#7289cd18';
-  for(let i=-20;i<=20;i++){
-    for(const sign of [-1,1]){
-      b.beginPath();b.moveTo(0,i*76);b.lineTo(1920,i*76+sign*960);b.stroke();
+  b.fillStyle='#6149240b';
+  for(let i=0;i<80000;i++)b.fillRect(random()*1920,random()*950,1.65,1.4);
+
+  const g=grid.getContext('2d');
+  g.fillStyle='#5b564b44';
+  for(let x=32;x<1920;x+=32){
+    for(let y=192;y<940;y+=32){
+      const size=x%160===0&&y%160===0?3:2;
+      g.fillRect(x-size/2,y-size/2,size,size);
     }
   }
 }
@@ -827,16 +839,23 @@ function draw(t){
   step=pos.step;phase=pos.phase;local=step*6+phase;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.drawImage(backdrop,0,0);
+  /* Fade the grid as the overview narrows to a single route. */
+  const gridOpacity=chapter===0?1-ease(local,5.5,2):chapter===11?ease(local,10.8,2):0;
+  if(gridOpacity>0){
+    ctx.globalAlpha=gridOpacity;
+    ctx.drawImage(grid,0,0);
+    ctx.globalAlpha=1;
+  }
   ctx.setTransform(1.2,0,0,1.2,0,0);
   ctx.lineCap='round';ctx.lineJoin='round';
   const fade=(chapter===0?1:ease(local,0,.42))*(chapter===11?1:1-ease(local,end-.48,.48));
   const lift=(1-ease(local,0,.65))*18;
   group(0,0,1,fade,()=>{
     group(0,lift,1,1,()=>{
-      for(let i=0;i<3;i++)block(78,63-7*i,17,17,4,...lilac);
-      text('FOODIE   /   KNOWLEDGE SYSTEM',112,55,19,750,violet,'left');
-      text(info[1],64,120,48,800,navy,'left');
-      text(String(chapter+1).padStart(2,'0')+'   /   12',1530,55,22,690,violet,'right');
+      for(let i=0;i<3;i++)block(78,63-7*i,17,17,4,...denim);
+      text('FOODIE   /   KNOWLEDGE SYSTEM',112,55,19,750,blue,'left');
+      text(info[1],64,120,48,800,ink,'left');
+      text(String(chapter+1).padStart(2,'0')+'   /   12',1530,55,22,690,blue,'right');
       text(info[0],1530,115,28,710,muted,'right');
     });
 
@@ -846,7 +865,7 @@ function draw(t){
       scenes[chapter]();
     });
   });
-  rect(0,790,1600,110,0,grad(0,0,1600,0,'#172445','#232655'));
+  rect(0,790,1600,110,0,ink);
   const a=(t===0||t<.3?1:ease(phase,0,.28))*(t>=cues.at(-1).at(-1)?1:1-ease(phase,5.72,.28));
   const cap=info[2+step];
   ctx.font='650 34px '+font;
@@ -854,8 +873,8 @@ function draw(t){
   group(800,855+8*(1-a),1,a,()=>text(cap,0,0,size,650,paper));
   for(let j=0;j<12;j++){
     const x=j*1600/12;
-    rect(x,892,130,8,0,'#434e76');
-    rect(x,892,130*clamp((t-starts[j])/(starts[j+1]-starts[j])),8,0,'#6ee7cb');
+    rect(x,892,130,8,0,'#535954');
+    rect(x,892,130*clamp((t-starts[j])/(starts[j+1]-starts[j])),8,0,'#9bd6c6');
   }
 }
 
