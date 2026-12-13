@@ -35,6 +35,8 @@ uv run --no-project --python 3.11 --with supertonic==1.3.1 python -B scripts/voi
 python3 -B scripts/render-knowledge-guide.py --mix
 ```
 
+본편의 음악을 섞기 전 음성(`output/guide/speech.wav`)과 해당 대본이 있으면 `uv run --no-project --python 3.11 --with supertonic==1.3.1 python -B scripts/compare-pronunciation.py`로 세 구간의 발음을 비교할 수 있습니다. `dist/voice-samples/all-ABC.mp3`에서는 각 구간마다 원음(A), [발음 사전](motion/pronunciation-ko.json)을 적용해 다시 합성한 음성(B), B에 짧은 쉼을 더한 음성(C)이 순서대로 나옵니다. 사전은 비교용 음성에만 적용됩니다. 대본을 바꾸면 [비교 스크립트](scripts/compare-pronunciation.py)의 구간과 쉼 위치도 확인하세요.
+
 제작 과정에서 사용한 [디자인 시안 비교 파일](design/architecture/index.html)도 빌드 없이 브라우저에서 열 수 있습니다. A·B·C를 선택하거나 ‘모두 보기’로 세 정지 화면을 비교하세요.
 
 ## 아키텍처 모션그래픽 파일럿
