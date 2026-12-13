@@ -2,6 +2,8 @@
 
 **지식의 축적부터 검색, 검증, 재사용까지**
 
+[웹사이트 열기](https://foodie-repository.github.io/foodie-knowledge-system/) · [모션그래픽 본편](https://foodie-repository.github.io/foodie-knowledge-system/guide.html) · [아키텍처 해설](https://foodie-repository.github.io/foodie-knowledge-system/architecture.html) · [강의 슬라이드](https://foodie-repository.github.io/foodie-knowledge-system/slides.html) · [단계별 보기](https://foodie-repository.github.io/foodie-knowledge-system/interactive.html)
+
 지난달 대화에는 보고서 마감이 월요일이라고 적혀 있습니다. 지금 기준 문서에는 금요일이라고 쓰여 있습니다. 이번 달에는 언제 제출해야 할까요?
 
 ![여러 도구로 한 프로젝트를 진행할 때 생기는 작업 기록](diagrams/art/scattered.png)
