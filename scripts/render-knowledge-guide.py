@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / 'motion/knowledge-guide.html'
 DEST = ROOT / 'dist/knowledge-guide.mp4'
 MASTER = HTML.with_suffix('.m4a')
+MUSIC = ROOT / 'motion/music/exploration-theme.flac'
+CREDIT = 'Music: Exploration Theme by Cleyton Kauffman (CC0 1.0) - https://opengameart.org/content/exploration-theme'
 FPS = 30
 
 # Encode the current canvas directly in Edge. No per-frame PNG files.
@@ -58,17 +60,29 @@ CHUNK = """async ([start,end]) => {
 }"""
 
 
-def mix(page, folder, seconds):
-    score = folder / 'score.wav'
-    score.write_bytes(base64.b64decode(page.evaluate('readBlob(score())')))
+def mix(folder, seconds):
     speech = ROOT / 'output/guide/speech.wav'
+    check_audio(speech, seconds)
     result = folder / MASTER.name
-    subprocess.run(['ffmpeg', '-v', 'error', '-i', str(speech), '-i', str(score),
-                    '-filter_complex', '[0:a]highpass=f=70,loudnorm=I=-17:TP=-2.5:LRA=8,aresample=48000[v];'
-                    '[1:a]volume=0.23,aresample=48000[m];[v][m]amix=inputs=2:duration=first:normalize=0,'
-                    'alimiter=limit=0.88:level=false:latency=true',
-                    '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', str(result)], check=True)
+    music_only = folder / 'knowledge-guide-music.m4a'
+    # Loop the original seamless stereo track before resampling and fading.
+    filters = (
+        '[0:a]highpass=f=70,aformat=channel_layouts=stereo,'
+        'loudnorm=I=-17:TP=-2.5:LRA=8,aresample=48000[v];'
+        f'[1:a]atrim=duration={seconds},loudnorm=I=-32:TP=-8:LRA=5,aresample=48000,'
+        f'afade=t=in:d=1.2,afade=t=out:st={seconds-4}:d=4,asplit=2[m][bed];'
+        '[v][m]amix=inputs=2:duration=first:normalize=0,'
+        'alimiter=limit=0.88:level=false:latency=true[mix]'
+    )
+    encode = ['-c:a', 'aac', '-b:a', '192k', '-metadata', 'comment=' + CREDIT, '-movflags', '+faststart']
+    subprocess.run(['ffmpeg', '-v', 'error', '-i', str(speech), '-stream_loop', '-1', '-i', str(MUSIC),
+                    '-filter_complex', filters, '-map', '[mix]', *encode,
+                    '-metadata', 'title=개인 지식 베이스는 어떻게 작동할까?', str(result),
+                    '-map', '[bed]', *encode, '-metadata', 'title=Exploration Theme',
+                    '-metadata', 'artist=Cleyton Kauffman', str(music_only)], check=True)
     check_audio(result, seconds)
+    check_audio(music_only, seconds)
+    music_only.replace(DEST.parent / music_only.name)
     result.replace(MASTER)
 
 
@@ -85,7 +99,7 @@ def render(page, folder):
     page.goto(HTML.as_uri() + "#export")
     seconds, titles, starts = page.evaluate(INIT)
     if '--mix' in sys.argv:
-        mix(page, folder, seconds)
+        mix(folder, seconds)
     check_audio(MASTER, seconds)
     inline = 'data:audio/mp4;base64,' + base64.b64encode(MASTER.read_bytes()).decode()
     web = DEST.with_suffix('.html')
@@ -95,7 +109,7 @@ def render(page, folder):
         return
     frames = FPS * seconds
     chapters = folder / 'chapters.txt'
-    meta = [';FFMETADATA1', 'title=개인 지식 베이스는 어떻게 작동할까?']
+    meta = [';FFMETADATA1', 'title=개인 지식 베이스는 어떻게 작동할까?', 'comment=' + CREDIT]
     for i, name in enumerate(titles):
         meta.extend(['[CHAPTER]', 'TIMEBASE=1/1', f'START={starts[i]}', f'END={starts[i+1]}', f'title={name}'])
     chapters.write_text('\n'.join(meta)+'\n')

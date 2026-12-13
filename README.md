@@ -14,7 +14,7 @@
 
 ## 2.5D 모션그래픽 본편
 
-[웹 재생본](motion/knowledge-guide.html)과 [한국어 음성 및 배경음악](motion/knowledge-guide.m4a)을 같은 폴더에 내려받고 HTML을 열면 4분 51초 분량의 본편을 오프라인으로 볼 수 있습니다. 음성 파일을 열 수 없으면 안내 문구와 함께 자막과 배경음악으로 재생합니다. 한 파일로 옮기려면 아래에서 만드는 `dist/knowledge-guide.html`을 사용하세요.
+[웹 재생본](motion/knowledge-guide.html)과 [한국어 음성 및 배경음악](motion/knowledge-guide.m4a)을 같은 폴더에 내려받고 HTML을 열면 4분 51초 분량의 본편을 오프라인으로 볼 수 있습니다. 음성 파일을 열 수 없으면 안내 문구와 함께 자막을 표시하고 기기에서 합성한 대체 음악을 재생합니다. 한 파일로 옮기려면 아래에서 만드는 `dist/knowledge-guide.html`을 사용하세요.
 
 전체 구조도에서 파란 점선은 허브를 거쳐 원본 문서를 찾는 경로를, 청록색 화살표는 대화가 저장되고 검토로 이어지는 흐름을 보여 줍니다. 주황색 화살표는 사람이 승인한 변경을 반영하는 경로입니다.
 
@@ -23,6 +23,10 @@
 장 제목이나 전체 해설의 문장을 누르면 원하는 구간으로 이동합니다. 일시 정지 상태에서 장면 시작점을 선택하면 완성된 그림을 미리 보여 주고 재생 시 해당 장면의 처음부터 시작합니다. 장마다 ‘더 알아보기’에서 예외와 적용 범위를 확인할 수 있습니다. 좁은 화면에서는 영상 아래에도 자막을 표시합니다.
 
 Playwright와 FFmpeg·ffprobe를 준비하고 저장소 루트에서 `python3 -B scripts/render-knowledge-guide.py`를 실행하면 단일 HTML과 강의용 `dist/knowledge-guide.mp4`를 생성합니다. [렌더링 스크립트](scripts/render-knowledge-guide.py)는 WebCodecs의 H.264 인코딩을 사용합니다. macOS에서는 기존 보호 실행 파일을 사용합니다. MP4에는 12개 장의 시작 위치와 제목이 들어 있습니다. 본편은 기존 Pages 빌드에 포함되지 않습니다.
+
+본편에는 Cleyton Kauffman의 [Exploration Theme](https://opengameart.org/content/exploration-theme)를 사용했습니다. 작곡가는 이 곡을 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)으로 공개했습니다. 출처 표기는 선택 사항이며 상업용 영상이나 강의에도 음원을 편집해 사용할 수 있습니다. 이 조건은 배경음악에만 해당합니다.
+
+[원곡 FLAC](motion/music/exploration-theme.flac)은 배포 ZIP에 들어 있는 2분 14.4초 음원입니다. 본편에서는 원곡을 반복하고 해설보다 낮은 음량으로 맞춘 뒤 시작과 끝에 페이드를 넣었습니다. 아래 명령의 `--mix` 단계에서 음성 없이 같은 길이로 편집한 `dist/knowledge-guide-music.m4a`도 생성합니다. 이미 `output/guide/speech.wav`가 있고 해설을 바꾸지 않았다면 두 번째 명령만 실행해도 됩니다.
 
 대본을 바꿀 때만 HTML의 `chapters`를 편집하고 아래 순서로 다시 만드세요. [음성 합성 스크립트](scripts/voice-guide.py)가 Supertonic 3의 F5 음성을 로컬에서 합성하고 해설 길이에 맞춰 HTML의 `durations`를 갱신합니다. 두 번째 명령은 음악을 섞어 음성 파일과 두 재생본을 만듭니다. 장별 해설 구간 수를 바꾸면 해당 장면의 애니메이션도 함께 조정해야 합니다.
 

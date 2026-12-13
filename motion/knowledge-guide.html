@@ -29,6 +29,8 @@ nav span{opacity:.72;margin-right:12px;font-size:.85em}
 #notes b{color:#b6dfd1;margin-right:12px}
 details{margin-top:22px;color:#e9e6dd;line-height:1.7}
 summary{cursor:pointer}
+#music{font-size:14px;color:#d8ded8;line-height:1.6}
+#music a{color:#b6dfd1}
 #script button{display:block;text-align:left;background:transparent;padding:6px}
 #script b{color:#b6dfd1;margin-right:12px}
 #script button:hover{text-decoration:underline}
@@ -59,6 +61,7 @@ summary{cursor:pointer}
 <nav aria-label="장별 이동"></nav>
 <p id="notes"><b>더 알아보기</b><span></span></p>
 <details><summary>전체 해설과 장면별 재생 위치</summary><div id="script"></div></details>
+<p id="music">배경음악　<a href="https://opengameart.org/content/exploration-theme">Exploration Theme</a> · Cleyton Kauffman · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
 </main>
 <script>
 'use strict';
@@ -1003,6 +1006,7 @@ update();
 if(location.hash!=='#export'){
   player.onerror=()=>{
     player.onerror=null;
+    document.querySelector('#music').textContent='음성 파일을 열 수 없어 기기에서 합성한 음악을 재생합니다.';
     player.src=URL.createObjectURL(score());
     $('header span').textContent+='　·　음성 파일 없음 (음악만 재생)';
   };
