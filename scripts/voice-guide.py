@@ -9,6 +9,8 @@ import numpy as np
 import soundfile as sf
 from supertonic import TTS
 
+from guide_voice import add_pause, corrected, pauses, prepare, take
+
 root = Path(__file__).resolve().parents[1]
 work = root / 'output/guide'
 work.mkdir(parents=True, exist_ok=True)
@@ -23,18 +25,10 @@ timing, sounds = [], []
 for i, (_, _, *lines) in enumerate(chapters):
     lengths = []
     for j, caption in enumerate(lines):
-        np.random.seed(190 + i * 10 + j)
-        spoken = caption.replace('AI', '에이아이').replace('지식베이스라고', '지식 베이스라고')
-        data, _ = tts.synthesize(spoken, voice_style=voice, lang='ko', speed=1.04, total_steps=18)
-        data = data.flatten()
-        voiced = np.flatnonzero(np.abs(data) > 0.003)
-        if not len(voiced):
-            raise ValueError(caption)
-        data = data[max(0, voiced[0]-rate//12):voiced[-1]+rate//6]
-        fade = np.linspace(0, 1, rate//100)
-        data[:len(fade)] *= fade
-        data[-len(fade):] *= fade[::-1]
-        data *= min(0.09 / np.sqrt(np.mean(data**2)), 0.94 / np.max(np.abs(data)))
+        data = take(tts, voice, i, j, corrected(caption))
+        if caption in pauses:
+            data = add_pause(data, rate, *pauses[caption])
+        data = prepare(data, rate)
         lead = 0.55 if j == 0 else 0.23
         length = max(6, math.ceil(lead + len(data)/rate + 0.43))
         if j == len(lines) - 1:

@@ -28,14 +28,16 @@ Playwright와 FFmpeg·ffprobe를 준비하고 저장소 루트에서 `python3 -B
 
 [원곡 FLAC](motion/music/exploration-theme.flac)은 배포 ZIP에 들어 있는 2분 14.4초 음원입니다. 본편에서는 원곡을 반복하고 해설보다 낮은 음량으로 맞춘 뒤 시작과 끝에 페이드를 넣었습니다. 아래 명령의 `--mix` 단계에서 음성 없이 같은 길이로 편집한 `dist/knowledge-guide-music.m4a`도 생성합니다. 이미 `output/guide/speech.wav`가 있고 해설을 바꾸지 않았다면 두 번째 명령만 실행해도 됩니다.
 
-대본을 바꿀 때만 HTML의 `chapters`를 편집하고 아래 순서로 다시 만드세요. [음성 합성 스크립트](scripts/voice-guide.py)가 Supertonic 3의 F5 음성을 로컬에서 합성하고 해설 길이에 맞춰 HTML의 `durations`를 갱신합니다. 두 번째 명령은 음악을 섞어 음성 파일과 두 재생본을 만듭니다. 장별 해설 구간 수를 바꾸면 해당 장면의 애니메이션도 함께 조정해야 합니다.
+대본은 HTML의 `chapters`에서 편집합니다. 대본이나 발음, 쉼을 바꾼 뒤에는 아래 순서로 다시 만드세요. [음성 합성 스크립트](scripts/voice-guide.py)가 Supertonic 3의 F5 음성을 로컬에서 합성하고 해설 길이에 맞춰 HTML의 `durations`를 갱신합니다. 두 번째 명령은 음악을 섞어 음성 파일과 두 재생본을 만듭니다. 장별 해설 구간 수를 바꾸면 해당 장면의 애니메이션도 함께 조정해야 합니다.
 
 ```sh
 uv run --no-project --python 3.11 --with supertonic==1.3.1 python -B scripts/voice-guide.py
 python3 -B scripts/render-knowledge-guide.py --mix
 ```
 
-본편의 음악을 섞기 전 음성(`output/guide/speech.wav`)과 해당 대본이 있으면 `uv run --no-project --python 3.11 --with supertonic==1.3.1 python -B scripts/compare-pronunciation.py`로 세 구간의 발음을 비교할 수 있습니다. `dist/voice-samples/all-ABC.mp3`에서는 각 구간마다 원음(A), [발음 사전](motion/pronunciation-ko.json)을 적용해 다시 합성한 음성(B), B에 짧은 쉼을 더한 음성(C)이 순서대로 나옵니다. 사전은 비교용 음성에만 적용됩니다. 대본을 바꾸면 [비교 스크립트](scripts/compare-pronunciation.py)의 구간과 쉼 위치도 확인하세요.
+[발음 사전](motion/pronunciation-ko.json)은 음성을 합성할 때만 적용합니다. 자막에는 ‘별도’와 ‘세션’을 그대로 표시하고, 해설에서는 ‘별또’와 ‘쎄션’으로 읽습니다. [쉼 설정](scripts/guide_voice.py)은 세션의 정의를 설명하는 ‘합니다.’ 뒤에 0.18초, 기록을 식별하는 항목을 나열하는 ‘세션 번호’ 뒤에 0.24초를 더합니다. 해당 문장이나 합성 조건을 바꾸면 원음에서 쉼 위치를 다시 확인하세요.
+
+`uv run --no-project --python 3.11 --with supertonic==1.3.1 python -B scripts/compare-pronunciation.py`를 실행하면 본편과 별도로 세 구간의 발음을 비교할 수 있습니다. `dist/voice-samples/all-ABC.mp3`에서는 각 구간마다 발음 사전 적용 전(A), 발음 보정 후(B), B에 짧은 쉼을 더한 음성(C)이 순서대로 나옵니다. 본편은 ‘별도’ 구간에 B를, ‘세션’이 나오는 두 구간에 C를 사용합니다.
 
 제작 과정에서 사용한 [디자인 시안 비교 파일](design/architecture/index.html)도 빌드 없이 브라우저에서 열 수 있습니다. A·B·C를 선택하거나 ‘모두 보기’로 세 정지 화면을 비교하세요.
 

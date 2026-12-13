@@ -9,34 +9,32 @@ import numpy as np
 import soundfile as sf
 from supertonic import TTS
 
+from guide_voice import add_pause, corrected, pauses, prepare, take
+
 root = Path(__file__).resolve().parents[1]
 work = root / 'output/guide'
 dest = root / 'dist/voice-samples'
 page = (root / 'motion/knowledge-guide.html').read_text()
 chapters = ast.literal_eval(page.split('const chapters=', 1)[1].split('];', 1)[0] + ']')
 timing = json.loads(page.split('const durations=', 1)[1].split(';', 1)[0])
-rules = json.loads((root / 'motion/pronunciation-ko.json').read_text())
-# Chapter, cue (zero based), quiet point in the untrimmed synthesis, extra pause.
-cases = [(3, 1, 3.19, .22), (2, 1, 2.85, .18), (4, 0, 1.98, .24)]
+# Keep the comparison order independent of the chapter order.
+cases = [(3, 1), (2, 1), (4, 0)]
 rate = 44100
-
-
-def corrected(caption):
-    for group in rules.values():
-        for written, spoken in group.items():
-            caption = caption.replace(written, spoken)
-    return caption
 
 
 def synthesize(folder):
     with TemporaryDirectory(dir=folder) as tmp:
         tts = TTS(model_dir=Path(tmp) / 'model', auto_download=True, intra_op_num_threads=4)
         voice = tts.get_voice_style(voice_name='F5')
-        for n, (i, j, _, _) in enumerate(cases, 1):
-            np.random.seed(190 + i * 10 + j)
-            data, _ = tts.synthesize(corrected(chapters[i][j+2]), voice_style=voice,
-                                     lang='ko', speed=1.04, total_steps=18)
-            sf.write(folder / f'{n}-B.wav', data.flatten(), tts.sample_rate, subtype='FLOAT')
+        if tts.sample_rate != rate:
+            raise ValueError('Check F5 sample rate and pause positions')
+        for n, (i, j) in enumerate(cases, 1):
+            caption = chapters[i][j+2]
+            original = prepare(take(tts, voice, i, j, caption), rate)
+            # Recreate the original dry PCM even after the guide uses B or C.
+            sf.write(folder / f'{n}-A.wav', np.pad(original, round(.2 * rate)), rate, subtype='PCM_16')
+            data = take(tts, voice, i, j, corrected(caption))
+            sf.write(folder / f'{n}-B.wav', data, rate, subtype='FLOAT')
 
 
 def level(data):
@@ -61,25 +59,18 @@ def save(name, data):
 
 
 def export(folder):
-    original, sr = sf.read(work / 'speech.wav', dtype='float32')
-    if sr != rate or original.shape != (sum(map(sum, timing)) * rate,):
-        raise ValueError('Check the dry narration and guide timing')
     dest.mkdir(parents=True, exist_ok=True)
     playlist = []
     gap = np.zeros(round(.55 * rate), dtype='float32')
-    for n, (i, j, point, pause) in enumerate(cases, 1):
+    for n, (i, j) in enumerate(cases, 1):
         offset = sum(map(sum, timing[:i])) + sum(timing[i][:j])
-        a, _ = level(original[offset * rate:(offset + timing[i][j]) * rate])
-        raw, sr = sf.read(folder / f'{n}-B.wav', dtype='float32')
-        if sr != rate or np.max(np.abs(raw[round((point-.02)*rate):round((point+.02)*rate)])) > .008:
-            raise ValueError(f'Recheck the pause in sample {n}')
+        caption = chapters[i][j+2]
+        point, pause = (3.19, .22) if (i, j) == (3, 1) else pauses[caption]
+        original, _ = sf.read(folder / f'{n}-A.wav', dtype='float32')
+        raw, _ = sf.read(folder / f'{n}-B.wav', dtype='float32')
+        a, _ = level(original)
         b, start = level(raw)
-        pos = round(point * rate) - start
-        c = np.insert(b, pos, np.zeros(round(pause * rate)))
-        fade = np.linspace(1, 0, round(.005 * rate))
-        c[pos-len(fade):pos] *= fade
-        end = pos + round(pause * rate)
-        c[end:end+len(fade)] *= fade[::-1]
+        c = add_pause(b, rate, point - start/rate, pause)
         for label, sound in zip('ABC', (a, b, c)):
             save(f'{n:02}-{label}', sound)
         trio = np.concatenate([a, gap, b, gap, c])
